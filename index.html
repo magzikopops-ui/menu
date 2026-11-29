@@ -3426,6 +3426,100 @@ function saveCustomerInfo(info){
   try{ localStorage.setItem(CUSTOMER_INFO_KEY, JSON.stringify(info)); }
   catch(e){}
 }
+/* ===== رمز QR لقائمة المحل (للعميل) ===== */
+async function menuQrCanvas(link, title, hint){
+  const W = 840, H = 1060, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  const x = cv.getContext('2d');
+  try{ if(document.fonts && document.fonts.load){ await document.fonts.load('800 44px Tajawal'); await document.fonts.load('500 26px Tajawal'); } }catch(e){}
+  x.fillStyle = '#ffffff'; x.fillRect(0, 0, W, H);
+  x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = '#1a1a1a';
+  x.font = '800 46px Tajawal, Arial, sans-serif';
+  let t = title; while(t.length > 4 && x.measureText(t).width > W - 80) t = t.slice(0, -2);
+  if(t !== title) t = t.trim() + '…';
+  x.fillText(t, W / 2, 90);
+  let qr = null;
+  try{
+    if(typeof loadLazyLib === 'function') await loadLazyLib('qr');
+    if(window.QRCode && QRCode.toCanvas){
+      qr = document.createElement('canvas');
+      await new Promise((res, rej)=> QRCode.toCanvas(qr, link, { width:680, margin:1, errorCorrectionLevel:'M' }, (err)=> err ? rej(err) : res()));
+    }
+  }catch(e){ qr = null; }
+  if(!qr){
+    try{
+      const r = await fetch('https://api.qrserver.com/v1/create-qr-code/?size=680x680&margin=1&data=' + encodeURIComponent(link), { mode:'cors' });
+      if(r.ok) qr = await createImageBitmap(await r.blob());
+    }catch(e){ qr = null; }
+  }
+  if(!qr) return null;
+  x.drawImage(qr, (W - 680) / 2, 150, 680, 680);
+  x.font = '500 30px Tajawal, Arial, sans-serif'; x.fillStyle = '#444';
+  x.fillText(hint, W / 2, 900);
+  x.font = '500 22px Tajawal, Arial, sans-serif'; x.fillStyle = '#777';
+  let l = link; while(l.length > 8 && x.measureText(l).width > W - 60) l = l.slice(0, -2);
+  x.fillText(l, W / 2, 960);
+  return cv;
+}
+async function menuQrOpen(rest, lang){
+  if(document.getElementById('menuQrOverlay')) return;
+  const en = lang === 'en';
+  const nm = (typeof tName === 'function' ? tName(rest.name, rest.name_en) : rest.name) || '';
+  const out = new URL(location.origin + location.pathname);
+  out.searchParams.set('r', new URLSearchParams(location.search).get('r') || rest.slug || '');
+  const link = out.toString();
+  const T = en
+    ? { title:'QR code for ' + nm, hint:'Scan to open the menu', dl:'Download image', sh:'Share', cp:'Copy link', cl:'Close', ok:'Image downloaded', copied:'Link copied', fail:'Could not create the code. Check your connection and try again.', load:'Preparing…' }
+    : { title:'رمز QR لقائمة ' + nm, hint:'امسح الرمز لفتح القائمة', dl:'تحميل الصورة', sh:'مشاركة', cp:'نسخ الرابط', cl:'إغلاق', ok:'تم تحميل الصورة', copied:'تم نسخ الرابط', fail:'تعذر إنشاء الرمز، تأكد من الاتصال وحاول مرة أخرى', load:'جارٍ التجهيز…' };
+  const ov = document.createElement('div');
+  ov.className = 'overlay'; ov.id = 'menuQrOverlay';
+  ov.innerHTML = '<div class="modal" role="dialog" aria-modal="true" style="text-align:center;">'
+    + '<h3 style="margin-bottom:10px;">' + escapeHtml(T.title) + '</h3>'
+    + '<div id="menuQrBox" style="display:flex;justify-content:center;align-items:center;min-height:240px;color:var(--stone);font-size:13px;">' + T.load + '</div>'
+    + '<div class="orders-empty" style="padding:8px 0 10px;font-size:12px;word-break:break-all;direction:ltr;">' + escapeHtml(link) + '</div>'
+    + '<div class="modal-actions">'
+    + '<button class="btn-confirm" id="menuQrDl" type="button" disabled>' + T.dl + '</button>'
+    + '<button class="btn-confirm" id="menuQrSh" type="button">' + T.sh + '</button>'
+    + '<button class="btn-cancel" id="menuQrCp" type="button">' + T.cp + '</button>'
+    + '<button class="btn-cancel" id="menuQrCl" type="button">' + T.cl + '</button>'
+    + '</div></div>';
+  document.body.appendChild(ov);
+  const close = ()=> ov.remove();
+  ov.querySelector('#menuQrCl').addEventListener('click', close);
+  ov.addEventListener('click', (e)=>{ if(e.target === ov) close(); });
+  let blob = null;
+  const fname = 'qr-' + (rest.slug || 'menu') + '.png';
+  const copy = ()=>{
+    if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(link).then(()=> toast(T.copied)).catch(()=> toast(link));
+    else toast(link);
+  };
+  ov.querySelector('#menuQrCp').addEventListener('click', copy);
+  ov.querySelector('#menuQrDl').addEventListener('click', ()=>{
+    if(!blob) return;
+    const u = URL.createObjectURL(blob), a = document.createElement('a');
+    a.href = u; a.download = fname; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(()=> URL.revokeObjectURL(u), 3000); toast(T.ok);
+  });
+  ov.querySelector('#menuQrSh').addEventListener('click', async ()=>{
+    try{
+      if(blob && navigator.canShare){
+        const f = new File([blob], fname, { type:'image/png' });
+        if(navigator.canShare({ files:[f] })){ await navigator.share({ files:[f], title:nm, text:nm + '\n' + link }); return; }
+      }
+      if(navigator.share){ await navigator.share({ title:nm, text:nm, url:link }); return; }
+    }catch(e){ if(e && e.name === 'AbortError') return; }
+    copy();
+  });
+  const cv = await menuQrCanvas(link, nm, T.hint);
+  const box = ov.querySelector('#menuQrBox');
+  if(!box) return;
+  if(!cv){ box.textContent = T.fail; return; }
+  blob = await new Promise(res=> cv.toBlob(res, 'image/png'));
+  const img = document.createElement('img');
+  img.src = cv.toDataURL('image/png'); img.alt = 'QR'; img.style.cssText = 'width:min(260px,70vw);height:auto;border-radius:8px;background:#fff;';
+  box.innerHTML = ''; box.appendChild(img);
+  const d = ov.querySelector('#menuQrDl'); if(d) d.disabled = false;
+}
+
 function toast(msg){
   const el = document.getElementById('toast');
   el.textContent = msg;
@@ -18633,6 +18727,26 @@ async function loadPublic(slug){
         moreMenu.insertBefore(gb, aboutItem);
       }
       gb.querySelector('.pub-more-item-label').textContent = lang === 'en' ? 'How to order' : 'طريقة الطلب';
+    })();
+    /* رمز QR لقائمة المحل: عنصر في قائمة "..." (جوال فقط)، تحميل كصورة ومشاركة */
+    (function(){
+      var moreMenu = document.getElementById('pubMoreMenu'), aboutItem = document.getElementById('pubAboutBtn');
+      if(!rest || !moreMenu || !aboutItem || rest.restriction_share_disabled) return;
+      var en = lang === 'en';
+      if(!document.getElementById('menuQrStyle')){
+        var st = document.createElement('style'); st.id = 'menuQrStyle';
+        st.textContent = '#pubQrBtn{display:none}@media (max-width:700px){#pubQrBtn{display:flex}}';
+        document.head.appendChild(st);
+      }
+      var qb = document.getElementById('pubQrBtn');
+      if(!qb){
+        qb = document.createElement('div');
+        qb.id = 'pubQrBtn'; qb.className = 'pub-more-item';
+        qb.innerHTML = '<span class="pub-more-item-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v1M14 20h1M17 20h4v-2"/></svg></span><span class="pub-more-item-label"></span>';
+        qb.addEventListener('click', function(){ if(typeof closeMoreMenu === 'function') closeMoreMenu(); menuQrOpen(rest, lang); });
+        moreMenu.insertBefore(qb, aboutItem);
+      }
+      qb.querySelector('.pub-more-item-label').textContent = en ? 'Menu QR code' : 'رمز QR للقائمة';
     })();
     document.getElementById('pubInfoBtn').title = lang==='en' ? `${biz(rest.business_type,'entityEn')} info` : `معلومات ${biz(rest.business_type,'entityDef')}`;
     const openStatus = getRestaurantOpenStatus(rest);
