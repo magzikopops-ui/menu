@@ -3427,6 +3427,45 @@ function saveCustomerInfo(info){
   catch(e){}
 }
 /* ===== رمز QR لقائمة المحل (للعميل) ===== */
+async function menuQrRaw(link, px, margin){
+  try{
+    if(typeof loadLazyLib === 'function') await loadLazyLib('qr');
+    if(window.QRCode && QRCode.toCanvas){
+      const c = document.createElement('canvas');
+      await new Promise((res, rej)=> QRCode.toCanvas(c, link, { width:px, margin:margin, errorCorrectionLevel:'M', color:{ dark:'#000000', light:'#ffffff' } }, (err)=> err ? rej(err) : res()));
+      return c;
+    }
+  }catch(e){}
+  try{
+    const r = await fetch('https://api.qrserver.com/v1/create-qr-code/?size=' + px + 'x' + px + '&margin=' + margin + '&data=' + encodeURIComponent(link), { mode:'cors' });
+    if(r.ok) return await createImageBitmap(await r.blob());
+  }catch(e){}
+  return null;
+}
+async function menuQrBig(link, title, closeLabel){
+  if(document.getElementById('menuQrBigView')) return;
+  const px = Math.max(240, Math.floor(Math.min(innerHeight * 0.74, innerWidth * 0.9)));
+  const v = document.createElement('div');
+  v.id = 'menuQrBigView';
+  v.style.cssText = 'position:fixed;inset:0;z-index:200;background:#fff;color:#111;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:12px;text-align:center;cursor:pointer;';
+  const h = document.createElement('div');
+  h.style.cssText = 'font-weight:800;font-size:clamp(20px,4vh,40px);font-family:Tajawal,Arial,sans-serif;max-width:94vw;';
+  h.textContent = title;
+  const box = document.createElement('div');
+  box.style.cssText = 'width:' + px + 'px;height:' + px + 'px;display:flex;align-items:center;justify-content:center;background:#fff;';
+  let q = await menuQrRaw(link, px, 4);
+  if(q && !q.style){ const c = document.createElement('canvas'); c.width = px; c.height = px; c.getContext('2d').drawImage(q, 0, 0, px, px); q = c; }
+  if(q){ q.style.cssText = 'width:' + px + 'px;height:' + px + 'px;image-rendering:pixelated;display:block;'; box.appendChild(q); }
+  const hint = document.createElement('div');
+  hint.style.cssText = 'font-size:clamp(14px,2.4vh,22px);color:#444;font-family:Tajawal,Arial,sans-serif;';
+  hint.textContent = closeLabel;
+  v.appendChild(h); v.appendChild(box); v.appendChild(hint);
+  const close = ()=>{ v.remove(); document.removeEventListener('keydown', onKey); };
+  const onKey = (e)=>{ if(e.key === 'Escape') close(); };
+  v.addEventListener('click', close);
+  document.addEventListener('keydown', onKey);
+  document.body.appendChild(v);
+}
 async function menuQrCanvas(link, title, hint){
   const W = 840, H = 1060, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
   const x = cv.getContext('2d');
@@ -3468,8 +3507,8 @@ async function menuQrOpen(rest, lang){
   out.searchParams.set('r', new URLSearchParams(location.search).get('r') || rest.slug || '');
   const link = out.toString();
   const T = en
-    ? { title:'QR code for ' + nm, hint:'Scan to open the menu', dl:'Download image', sh:'Share', cp:'Copy link', cl:'Close', ok:'Image downloaded', copied:'Link copied', fail:'Could not create the code. Check your connection and try again.', load:'Preparing…' }
-    : { title:'رمز QR لقائمة ' + nm, hint:'امسح الرمز لفتح القائمة', dl:'تحميل الصورة', sh:'مشاركة', cp:'نسخ الرابط', cl:'إغلاق', ok:'تم تحميل الصورة', copied:'تم نسخ الرابط', fail:'تعذر إنشاء الرمز، تأكد من الاتصال وحاول مرة أخرى', load:'جارٍ التجهيز…' };
+    ? { title:'QR code for ' + nm, hint:'Scan to open the menu', dl:'Download image', sh:'Share', cp:'Copy link', cl:'Close', big:'Full-screen QR (for a monitor)', bigHint:'Scan the code to open the menu. Click anywhere or press Esc to close', ok:'Image downloaded', copied:'Link copied', fail:'Could not create the code. Check your connection and try again.', load:'Preparing…' }
+    : { title:'رمز QR لقائمة ' + nm, hint:'امسح الرمز لفتح القائمة', dl:'تحميل الصورة', sh:'مشاركة', cp:'نسخ الرابط', cl:'إغلاق', big:'عرض QR بملء الشاشة (للشاشات)', bigHint:'امسح الرمز لفتح القائمة. اضغط في أي مكان أو Esc للإغلاق', ok:'تم تحميل الصورة', copied:'تم نسخ الرابط', fail:'تعذر إنشاء الرمز، تأكد من الاتصال وحاول مرة أخرى', load:'جارٍ التجهيز…' };
   const ov = document.createElement('div');
   ov.className = 'overlay'; ov.id = 'menuQrOverlay';
   ov.innerHTML = '<div class="modal" role="dialog" aria-modal="true" style="text-align:center;">'
@@ -3477,6 +3516,7 @@ async function menuQrOpen(rest, lang){
     + '<div id="menuQrBox" style="display:flex;justify-content:center;align-items:center;min-height:240px;color:var(--stone);font-size:13px;">' + T.load + '</div>'
     + '<div class="orders-empty" style="padding:8px 0 10px;font-size:12px;word-break:break-all;direction:ltr;">' + escapeHtml(link) + '</div>'
     + '<div class="modal-actions">'
+    + '<button class="btn-confirm" id="menuQrBig" type="button">' + T.big + '</button>'
     + '<button class="btn-confirm" id="menuQrDl" type="button" disabled>' + T.dl + '</button>'
     + '<button class="btn-confirm" id="menuQrSh" type="button">' + T.sh + '</button>'
     + '<button class="btn-cancel" id="menuQrCp" type="button">' + T.cp + '</button>'
@@ -3493,6 +3533,7 @@ async function menuQrOpen(rest, lang){
     else toast(link);
   };
   ov.querySelector('#menuQrCp').addEventListener('click', copy);
+  ov.querySelector('#menuQrBig').addEventListener('click', ()=> menuQrBig(link, nm, T.bigHint));
   ov.querySelector('#menuQrDl').addEventListener('click', ()=>{
     if(!blob) return;
     const u = URL.createObjectURL(blob), a = document.createElement('a');
@@ -18728,14 +18769,14 @@ async function loadPublic(slug){
       }
       gb.querySelector('.pub-more-item-label').textContent = lang === 'en' ? 'How to order' : 'طريقة الطلب';
     })();
-    /* رمز QR لقائمة المحل: عنصر في قائمة "..." (جوال فقط)، تحميل كصورة ومشاركة */
+    /* رمز QR لقائمة المحل: عنصر في قائمة "..." ، تحميل كصورة ومشاركة */
     (function(){
       var moreMenu = document.getElementById('pubMoreMenu'), aboutItem = document.getElementById('pubAboutBtn');
       if(!rest || !moreMenu || !aboutItem || rest.restriction_share_disabled) return;
       var en = lang === 'en';
       if(!document.getElementById('menuQrStyle')){
         var st = document.createElement('style'); st.id = 'menuQrStyle';
-        st.textContent = '#pubQrBtn{display:none}@media (max-width:700px){#pubQrBtn{display:flex}}';
+        st.textContent = '#pubQrBtn{display:flex}#menuQrBig{display:none}@media (min-width:701px){#menuQrBig{display:block}}';
         document.head.appendChild(st);
       }
       var qb = document.getElementById('pubQrBtn');
