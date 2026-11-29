@@ -913,6 +913,11 @@ body.pub-menu-only .add-to-cart-btn{ display:none !important; }
 .pub-side-ad-right{ right:26px; background:linear-gradient(160deg, #D7DEEA 0%, #C2CCDC 100%); }
 .pub-side-ad-right[data-active="quran"]{ background:linear-gradient(160deg, #D9E1D7 0%, #C4CFC1 100%); }
 .pub-side-ad-left[data-active="sentence"]{ background:linear-gradient(165deg, #EBE3D6 0%, #D9CDB8 100%); }
+.pub-side-ad-left[data-active="crm"]{ background:linear-gradient(165deg, #D7ECE6 0%, #B9DACF 100%); }
+.pub-side-ad-right[data-active="app-radio"]{ background:linear-gradient(160deg, #E4DEF1 0%, #CFC6E4 100%); }
+.pub-side-ad-right[data-active="app-quran"]{ background:linear-gradient(160deg, #D9E1D7 0%, #C4CFC1 100%); }
+.pub-side-ad-right[data-active="win-radio"]{ background:linear-gradient(160deg, #D6E4F2 0%, #BDD3EA 100%); }
+.pub-side-ad-right[data-active="win-quran"]{ background:linear-gradient(160deg, #DCE8E0 0%, #C3D8CB 100%); }
 .pub-side-ad-badge{ position:absolute; top:12px; inset-inline-start:14px; font-size:10px; font-weight:700; background:rgba(32,31,29,.1); color:var(--stone); padding:3px 9px; border-radius:10px; letter-spacing:.5px; z-index:5; }
 .pub-side-ad-close{
   position:absolute; top:9px; inset-inline-end:9px; width:27px; height:27px; border-radius:50%;
@@ -1407,6 +1412,11 @@ body.pub-design-dark .pub-side-ad-left{ background:linear-gradient(165deg, #313A
 body.pub-design-dark .pub-side-ad-right{ background:linear-gradient(160deg, #2E3644 0%, #232A35 100%); }
 body.pub-design-dark .pub-side-ad-right[data-active="quran"]{ background:linear-gradient(160deg, #2D3A2C 0%, #222C21 100%); }
 body.pub-design-dark .pub-side-ad-left[data-active="sentence"]{ background:linear-gradient(165deg, #3A342B 0%, #2C2721 100%); }
+body.pub-design-dark .pub-side-ad-left[data-active="crm"]{ background:linear-gradient(165deg, #24413A 0%, #1B2F2B 100%); }
+body.pub-design-dark .pub-side-ad-right[data-active="app-radio"]{ background:linear-gradient(160deg, #38344A 0%, #2A273A 100%); }
+body.pub-design-dark .pub-side-ad-right[data-active="app-quran"]{ background:linear-gradient(160deg, #2D3A2C 0%, #222C21 100%); }
+body.pub-design-dark .pub-side-ad-right[data-active="win-radio"]{ background:linear-gradient(160deg, #26364A 0%, #1C2837 100%); }
+body.pub-design-dark .pub-side-ad-right[data-active="win-quran"]{ background:linear-gradient(160deg, #24382E 0%, #1B2B23 100%); }
 body.pub-design-dark .pub-side-ad::after{ background:radial-gradient(circle at 30% 15%, rgba(255,255,255,.06), transparent 55%); }
 /* تفاعل مختلف لـ"داكن أنيق": الضغط على الصف يفتح نافذة تفاصيل سريعة بدل الشرح المطوي داخل الصف */
 body.pub-design-dark .pub-item{ cursor:pointer; }
@@ -2764,6 +2774,41 @@ html.dash-en .as-video, html.dash-en .dash-menu-dropdown .link-btn, html.dash-en
             <span>واللغة أقرب مما تتخيل</span>
           </span>
         </a>
+        <a class="rail-ad-link" href="https://magziko.github.io/wa-sender-crm/" target="_blank" rel="noopener">
+          <span class="rail-ad-icon">💬</span>
+          <span class="rail-ad-text">
+            <strong>متابعة عملائك على واتساب</strong>
+            <span>نظام CRM لإدارة العملاء والمتابعة</span>
+          </span>
+        </a>
+        <a class="rail-ad-link" href="https://raw.githubusercontent.com/magziko/Radio-media/main/Quran%20Radio%20Ma.apk" target="_blank" rel="noopener" data-noios="1">
+          <span class="rail-ad-icon">📲</span>
+          <span class="rail-ad-text">
+            <strong>تطبيق راديو القرآن للأندرويد</strong>
+            <span>حمّل التطبيق على جوالك</span>
+          </span>
+        </a>
+        <a class="rail-ad-link" href="https://raw.githubusercontent.com/magziko/Radio-media/main/eQuran.apk" target="_blank" rel="noopener" data-noios="1">
+          <span class="rail-ad-icon">📲</span>
+          <span class="rail-ad-text">
+            <strong>تطبيق المصحف للأندرويد</strong>
+            <span>حمّل التطبيق على جوالك</span>
+          </span>
+        </a>
+        <a class="rail-ad-link" href="https://github.com/magziko/Radio-media/releases/download/windows-v1/QuranRadio-Setup-1.0.0.exe" target="_blank" rel="noopener" data-winonly="1">
+          <span class="rail-ad-icon">💻</span>
+          <span class="rail-ad-text">
+            <strong>راديو القرآن لويندوز</strong>
+            <span>حمّل البرنامج على كمبيوترك</span>
+          </span>
+        </a>
+        <a class="rail-ad-link" href="https://github.com/magziko/Radio-du-Coran-FR/releases/download/equran-windows-v1/eQuran-Setup-1.0.0-x64.exe" target="_blank" rel="noopener" data-winonly="1">
+          <span class="rail-ad-icon">💻</span>
+          <span class="rail-ad-text">
+            <strong>المصحف لويندوز</strong>
+            <span>حمّل البرنامج على كمبيوترك</span>
+          </span>
+        </a>
       </div>
     </div>
   </div>
@@ -2858,6 +2903,12 @@ html.dash-en .as-video, html.dash-en .dash-menu-dropdown .link-btn, html.dash-en
       <div class="pub-side-ad-desc" id="pubAdSentenceDesc">واللغة أقرب مما تتخيل.</div>
       <div class="pub-side-ad-cta" id="pubAdSentenceCta">ابدأ الآن ←</div>
     </a>
+    <a class="pub-side-ad-slide" data-key="crm" data-ad="crm" href="https://magziko.github.io/wa-sender-crm/" target="_blank" rel="noopener">
+      <div class="pub-side-ad-icon">💬</div>
+      <div class="pub-side-ad-title" id="pubAdCrmTitle">متابعة عملائك على واتساب</div>
+      <div class="pub-side-ad-desc" id="pubAdCrmDesc">نظام CRM لإدارة العملاء ورسائل المتابعة من الموبايل</div>
+      <div class="pub-side-ad-cta" id="pubAdCrmCta">جرّب الآن ←</div>
+    </a>
   </div>
   <div class="pub-side-ad pub-side-ad-right" id="pubSideAdRight">
     <span class="pub-side-ad-badge" id="pubAdBadgeRight">إعلان</span>
@@ -2873,6 +2924,30 @@ html.dash-en .as-video, html.dash-en .dash-menu-dropdown .link-btn, html.dash-en
       <div class="pub-side-ad-title" id="pubAdQuranTitle">شيء جميل ينتظرك...</div>
       <div class="pub-side-ad-desc" id="pubAdQuranDesc">افتح واكتشف بنفسك.</div>
       <div class="pub-side-ad-cta" id="pubAdQuranCta">افتح ←</div>
+    </a>
+    <a class="pub-side-ad-slide" data-key="app-radio" data-ad="app-radio" data-noios="1" href="https://raw.githubusercontent.com/magziko/Radio-media/main/Quran%20Radio%20Ma.apk" target="_blank" rel="noopener">
+      <div class="pub-side-ad-icon">📲</div>
+      <div class="pub-side-ad-title" id="pubAdAppRadioTitle">تطبيق راديو القرآن للأندرويد</div>
+      <div class="pub-side-ad-desc" id="pubAdAppRadioDesc">حمّل التطبيق على جوالك</div>
+      <div class="pub-side-ad-cta" id="pubAdAppRadioCta">حمّل التطبيق ←</div>
+    </a>
+    <a class="pub-side-ad-slide" data-key="app-quran" data-ad="app-quran" data-noios="1" href="https://raw.githubusercontent.com/magziko/Radio-media/main/eQuran.apk" target="_blank" rel="noopener">
+      <div class="pub-side-ad-icon">📲</div>
+      <div class="pub-side-ad-title" id="pubAdAppQuranTitle">تطبيق المصحف للأندرويد</div>
+      <div class="pub-side-ad-desc" id="pubAdAppQuranDesc">حمّل التطبيق على جوالك</div>
+      <div class="pub-side-ad-cta" id="pubAdAppQuranCta">حمّل التطبيق ←</div>
+    </a>
+    <a class="pub-side-ad-slide" data-key="win-radio" data-ad="win-radio" data-winonly="1" href="https://github.com/magziko/Radio-media/releases/download/windows-v1/QuranRadio-Setup-1.0.0.exe" target="_blank" rel="noopener">
+      <div class="pub-side-ad-icon">💻</div>
+      <div class="pub-side-ad-title" id="pubAdWinRadioTitle">راديو القرآن لويندوز</div>
+      <div class="pub-side-ad-desc" id="pubAdWinRadioDesc">حمّل البرنامج على كمبيوترك</div>
+      <div class="pub-side-ad-cta" id="pubAdWinRadioCta">حمّل البرنامج ←</div>
+    </a>
+    <a class="pub-side-ad-slide" data-key="win-quran" data-ad="win-quran" data-winonly="1" href="https://github.com/magziko/Radio-du-Coran-FR/releases/download/equran-windows-v1/eQuran-Setup-1.0.0-x64.exe" target="_blank" rel="noopener">
+      <div class="pub-side-ad-icon">💻</div>
+      <div class="pub-side-ad-title" id="pubAdWinQuranTitle">المصحف لويندوز</div>
+      <div class="pub-side-ad-desc" id="pubAdWinQuranDesc">حمّل البرنامج على كمبيوترك</div>
+      <div class="pub-side-ad-cta" id="pubAdWinQuranCta">حمّل البرنامج ←</div>
     </a>
   </div>
   <div class="pub-mobile-ad-bar" id="pubMobileAdBar">
@@ -2898,6 +2973,21 @@ html.dash-en .as-video, html.dash-en .dash-menu-dropdown .link-btn, html.dash-en
         <span class="pub-mobile-ad-icon">🗣️</span>
         <span class="pub-mobile-ad-text" id="pubAdSentenceTextMobile"><strong>جملة واحدة كل يوم...</strong> واللغة أقرب مما تتخيل</span>
         <span class="pub-mobile-ad-cta" id="pubAdSentenceCtaMobile">ابدأ</span>
+      </a>
+      <a class="pub-mobile-ad-slide" data-ad="crm" href="https://magziko.github.io/wa-sender-crm/" target="_blank" rel="noopener">
+        <span class="pub-mobile-ad-icon">💬</span>
+        <span class="pub-mobile-ad-text" id="pubAdCrmTextMobile"><strong>متابعة عملائك على واتساب</strong> نظام CRM للمتابعة من الموبايل</span>
+        <span class="pub-mobile-ad-cta" id="pubAdCrmCtaMobile">جرّب</span>
+      </a>
+      <a class="pub-mobile-ad-slide" data-ad="app-radio" data-noios="1" href="https://raw.githubusercontent.com/magziko/Radio-media/main/Quran%20Radio%20Ma.apk" target="_blank" rel="noopener">
+        <span class="pub-mobile-ad-icon">📲</span>
+        <span class="pub-mobile-ad-text" id="pubAdAppRadioTextMobile"><strong>تطبيق راديو القرآن</strong> للأندرويد، حمّله على جوالك</span>
+        <span class="pub-mobile-ad-cta" id="pubAdAppRadioCtaMobile">حمّل</span>
+      </a>
+      <a class="pub-mobile-ad-slide" data-ad="app-quran" data-noios="1" href="https://raw.githubusercontent.com/magziko/Radio-media/main/eQuran.apk" target="_blank" rel="noopener">
+        <span class="pub-mobile-ad-icon">📲</span>
+        <span class="pub-mobile-ad-text" id="pubAdAppQuranTextMobile"><strong>تطبيق المصحف</strong> للأندرويد، حمّله على جوالك</span>
+        <span class="pub-mobile-ad-cta" id="pubAdAppQuranCtaMobile">حمّل</span>
       </a>
     </div>
   </div>
@@ -8665,7 +8755,7 @@ async function openAdminPanel(){
   });
 
   /* ================ تبويب إحصائيات الإعلانات ================ */
-  const AD_LABELS = { pos:'🧾 نظام نقاط البيع', radio:'📻 راديو القرآن', quran:'📖 موقع المصحف', sentence:'🗣️ موقع تعلّم الإنجليزية', 'pos-login':'🔐 نقاط البيع — شاشة الدخول' };
+  const AD_LABELS = { pos:'🧾 نظام نقاط البيع', radio:'📻 راديو القرآن', quran:'📖 موقع المصحف', sentence:'🗣️ موقع تعلّم الإنجليزية', crm:'💬 موقع CRM (متابعة العملاء)', 'app-radio':'📲 تطبيق الراديو (APK)', 'app-quran':'📲 تطبيق المصحف (APK)', 'win-radio':'💻 راديو القرآن لويندوز', 'win-quran':'💻 المصحف لويندوز', 'pos-login':'🔐 نقاط البيع — شاشة الدخول' };
   function adLabelFor(key){
     if(AD_LABELS[key]) return AD_LABELS[key];
     if(key.startsWith('custom:')) return '📣 إعلان مخصص — ' + key.slice(7);
@@ -18667,6 +18757,27 @@ async function loadPublic(slug){
     setText('pubAdSentenceCta', en ? 'Start now →' : 'ابدأ الآن ←', en ? 'Start now →' : 'ابدأ الآن ←');
     setHtml('pubAdSentenceTextMobile', '<strong>جملة واحدة كل يوم...</strong> واللغة أقرب مما تتخيل', '<strong>One sentence a day...</strong> and the language feels closer than you think');
     setText('pubAdSentenceCtaMobile', en ? 'Start' : 'ابدأ', en ? 'Start' : 'ابدأ');
+    setText('pubAdCrmTitle', 'متابعة عملائك على واتساب', 'Follow up your customers on WhatsApp');
+    setText('pubAdCrmDesc', 'نظام CRM لإدارة العملاء ورسائل المتابعة من الموبايل', 'A CRM to manage customers and follow-up messages from your phone');
+    setText('pubAdCrmCta', 'جرّب الآن ←', 'Try now →');
+    setHtml('pubAdCrmTextMobile', '<strong>متابعة عملائك على واتساب</strong> نظام CRM للمتابعة من الموبايل', '<strong>Follow up your customers on WhatsApp</strong> a CRM for your phone');
+    setText('pubAdCrmCtaMobile', 'جرّب', 'Try');
+    setText('pubAdAppRadioTitle', 'تطبيق راديو القرآن للأندرويد', 'Quran Radio app for Android');
+    setText('pubAdAppRadioDesc', 'حمّل التطبيق على جوالك', 'Download the app to your phone');
+    setText('pubAdAppRadioCta', 'حمّل التطبيق ←', 'Download app →');
+    setHtml('pubAdAppRadioTextMobile', '<strong>تطبيق راديو القرآن</strong> للأندرويد، حمّله على جوالك', '<strong>Quran Radio app</strong> for Android, download it');
+    setText('pubAdAppRadioCtaMobile', 'حمّل', 'Get');
+    setText('pubAdAppQuranTitle', 'تطبيق المصحف للأندرويد', 'Quran (eQuran) app for Android');
+    setText('pubAdAppQuranDesc', 'حمّل التطبيق على جوالك', 'Download the app to your phone');
+    setText('pubAdAppQuranCta', 'حمّل التطبيق ←', 'Download app →');
+    setHtml('pubAdAppQuranTextMobile', '<strong>تطبيق المصحف</strong> للأندرويد، حمّله على جوالك', '<strong>eQuran app</strong> for Android, download it');
+    setText('pubAdAppQuranCtaMobile', 'حمّل', 'Get');
+    setText('pubAdWinRadioTitle', 'راديو القرآن لويندوز', 'Quran Radio for Windows');
+    setText('pubAdWinRadioDesc', 'حمّل البرنامج على كمبيوترك', 'Download the program to your PC');
+    setText('pubAdWinRadioCta', 'حمّل البرنامج ←', 'Download →');
+    setText('pubAdWinQuranTitle', 'المصحف لويندوز', 'eQuran for Windows');
+    setText('pubAdWinQuranDesc', 'حمّل البرنامج على كمبيوترك', 'Download the program to your PC');
+    setText('pubAdWinQuranCta', 'حمّل البرنامج ←', 'Download →');
   }
 
   function renderHeader(){
@@ -22020,6 +22131,8 @@ boot();
     }
     window.__pubAdIntervalIds = [];
 
+    try{ if(/iPhone|iPad|iPod/i.test(navigator.userAgent)) document.querySelectorAll('[data-noios]').forEach(function(n){ n.remove(); }); }catch(e){}
+    try{ if(!/Windows NT/i.test(navigator.userAgent)) document.querySelectorAll('[data-winonly]').forEach(function(n){ n.remove(); }); }catch(e){}
     var mobileBar = document.getElementById('pubMobileAdBar');
     if(mobileBar){
       document.body.classList.add('pub-mobile-ad-open');
@@ -22108,6 +22221,8 @@ boot();
       }
     }catch(e){}
     // تبديل تلقائي بين إعلان نقاط البيع وإعلان موقع الجمل (يتوقف عند المرور بالماوس أو عند إخفاء التبويب)
+    try{ if(/iPhone|iPad|iPod/i.test(navigator.userAgent)) document.querySelectorAll('[data-noios]').forEach(function(n){ n.remove(); }); }catch(e){}
+    try{ if(!/Windows NT/i.test(navigator.userAgent)) document.querySelectorAll('[data-winonly]').forEach(function(n){ n.remove(); }); }catch(e){}
     var railSlides = card.querySelectorAll('.rail-ad-link');
     var railIdx = 0, railTimer = null;
     function railStop(){ if(railTimer){ clearInterval(railTimer); railTimer = null; } }
