@@ -1052,6 +1052,71 @@ body.pub-mobile-ad-open .pub-order-btn{ bottom:calc(22px + 58px); }
 .order-row .o-phone{font-family:var(--mono); direction:ltr; color:var(--ember); font-size:13px; display:inline-block; font-weight:700;}
 .order-row .o-time{color:var(--stone); font-size:12px; margin-top:4px;}
 .o-fee{ color:var(--stone); }
+
+/* ===== عرض "كروت جديدة" (اختياري؛ الكروت الكلاسيكية والجدول كما هما). الألوان حسب نوع الطلب ===== */
+.order-row.oc2{ --tc:#B8390E; --tc-bg:#FDF1EA; --tc-line:#EBC9B6; --tc-badge:#F9DCCB; --tc-ink:#8F2C0B; background:var(--tc-bg); border:1.5px solid var(--tc-line); border-radius:20px; padding:14px; box-shadow:0 4px 16px rgba(32,31,29,.10); position:relative; }
+.order-row.oc2.o-t-pickup{ --tc:#3F6247; --tc-bg:#EEF4EC; --tc-line:#C5D7C6; --tc-badge:#D8E6D6; --tc-ink:#2E4A35; }
+.order-row.oc2.o-t-dine{ --tc:#6A4C93; --tc-bg:#F3EFF8; --tc-line:#D5CAE5; --tc-badge:#E4DAF0; --tc-ink:#4A3470; }
+.order-row.oc2.is-new{ border-color:var(--tc); box-shadow:0 6px 18px rgba(32,31,29,.18); }
+.oc2-newtag{ position:absolute; top:-10px; inset-inline-start:16px; background:var(--tc); color:#fff; font-weight:800; font-size:12px; padding:3px 12px; border-radius:999px; }
+.oc2-top{ display:flex; justify-content:space-between; align-items:flex-start; gap:8px; }
+.oc2-num{ font-family:var(--display); font-size:24px; color:var(--tc); line-height:1; }
+.oc2-cn{ font-weight:800; font-size:16px; margin-top:3px; color:var(--ink); }
+.oc2-sub{ color:var(--stone); font-size:12.5px; font-weight:700; margin-top:2px; }
+.oc2-bd{ display:flex; flex-direction:column; gap:5px; align-items:flex-end; }
+.oc2-bd .status-badge, .oc2-chip{ padding:4px 12px; border-radius:999px; font-size:12px; font-weight:800; white-space:nowrap; margin:0; }
+.oc2-bd .status-badge.pending{ background:#F9DCCB; color:#8F2C0B; }
+.oc2-bd .status-badge.preparing{ background:#F6E7B8; color:#7a5a12; }
+.oc2-bd .status-badge.ready{ background:#D6E4F2; color:#123F94; }
+.oc2-bd .status-badge.delivered{ background:#D8E6D6; color:#2E4A35; }
+.oc2-bd .status-badge.cancelled{ background:#E6E1D6; color:#5b574e; }
+.oc2-chip.ty{ background:var(--tc-badge); color:var(--tc-ink); }
+.oc2-chip.pay-ok{ background:#D6E4F2; color:#123F94; }
+.oc2-chip.pay-wait{ background:#F6E7B8; color:#7a5a12; }
+.oc2-chip.rate{ background:#F6E7B8; color:#7a5a12; }
+.oc2-sep{ height:1px; background:var(--line); margin:11px 0; }
+.oc2-contact{ display:flex; gap:8px; align-items:center; flex-wrap:wrap; font-size:13px; }
+.oc2 .o-phone{ font-family:var(--mono); direction:ltr; color:var(--tc); font-weight:700; font-size:13px; }
+.oc2-pill{ display:inline-flex; align-items:center; border:1px solid var(--line); background:var(--paper-dim); border-radius:999px; padding:4px 11px; font-size:12px; font-weight:800; color:var(--ink); text-decoration:none; cursor:pointer; font-family:var(--body); width:auto; }
+.oc2-addr{ font-size:13px; font-weight:700; margin-top:7px; color:var(--ink); }
+.oc2-item{ display:flex; align-items:center; gap:10px; padding:7px 0; }
+.oc2-itx{ flex:1; min-width:0; } .oc2-itx b{ font-size:14.5px; display:block; color:var(--ink); } .oc2-itx small{ color:var(--stone); font-size:12px; font-weight:500; }
+.oc2-q{ background:var(--paper-dim); border-radius:999px; padding:3px 11px; font-weight:800; font-size:13px; color:var(--ink); }
+.oc2-lp{ min-width:64px; text-align:start; font-weight:800; font-size:14px; color:var(--ink); } .oc2-lp small{ display:block; color:var(--stone); font-weight:500; font-size:11px; }
+.oc2-tot{ background:#fff; border-radius:14px; padding:9px 12px; }
+.oc2-tot > div{ display:flex; justify-content:space-between; padding:4px 0; font-weight:700; font-size:13.5px; color:var(--ink); }
+.oc2-tot .d{ color:var(--basil); }
+.oc2-tot .g{ border-top:1px dashed var(--stone); margin-top:3px; padding-top:8px; font-size:17px; font-weight:800; }
+.oc2-tot > .g:first-child{ border-top:0; margin-top:0; padding-top:4px; }
+.oc2-tot .g span:last-child{ color:var(--tc); }
+.oc2-note{ background:#FBF3D9; border-radius:10px; padding:7px 10px; font-size:12.5px; font-weight:700; margin-top:9px; color:var(--ink); }
+.oc2-prep{ display:flex; align-items:center; gap:8px; margin-top:9px; font-size:13px; font-weight:800; flex-wrap:wrap; }
+.oc2-prep.ok{ color:var(--basil); } .oc2-prep.near{ color:#B8872F; } .oc2-prep.late{ color:var(--danger); }
+.oc2 .o-next-row{ margin-top:11px; }
+.oc2 .o-next-btn{ height:50px; padding:0 14px; font-size:17px; border-radius:14px; }
+.oc2-sec{ display:flex; gap:8px; margin-top:9px; }
+.oc2-sec .status-select{ flex:1; min-width:0; height:36px; margin:0; font-size:12.5px; font-weight:700; }
+.oc2-ctot{ display:none; }
+.orders-modal.oc-new .orders-list{ align-items:stretch; }
+.order-row.oc2{ display:flex; flex-direction:column; }
+.oc2-body{ flex:1; display:flex; flex-direction:column; }
+.oc2-bottom{ margin-top:auto; }
+.oc2-sec{ margin-top:9px; }
+.order-row.oc2.is-done:not(.is-expanded){ align-self:start; }
+/* المنتهي: كارت مصغّر باهت مع "المزيد" */
+.order-row.oc2.is-done{ opacity:.82; box-shadow:none; background:var(--paper-dim); }
+.order-row.oc2.is-done:not(.is-expanded){ padding:10px 14px; }
+.order-row.oc2.is-done:not(.is-expanded) .oc2-body, .order-row.oc2.is-done:not(.is-expanded) .oc2-sec, .order-row.oc2.is-done:not(.is-expanded) .oc2-prep{ display:none; }
+.order-row.oc2.is-done:not(.is-expanded) .oc2-ctot{ display:flex; justify-content:space-between; font-weight:800; font-size:14px; margin-top:8px; color:var(--ink); }
+.order-row.oc2.is-done:not(.is-expanded) .oc2-ctot span:last-child{ color:var(--tc); }
+.order-row.oc2.is-done .oc2-num{ color:var(--ink); }
+/* الوضع الليلي */
+.orders-dark .order-row.oc2{ background:#2d2a26; border-color:#4a4640; }
+.orders-dark .order-row.oc2.o-t-delivery{ background:#33241d; } .orders-dark .order-row.oc2.o-t-pickup{ background:#232d25; } .orders-dark .order-row.oc2.o-t-dine{ background:#2a2433; }
+.orders-dark .order-row.oc2.is-done{ background:#232120; }
+.orders-dark .oc2-cn, .orders-dark .oc2-itx b, .orders-dark .oc2-lp, .orders-dark .oc2-tot > div, .orders-dark .oc2-q, .orders-dark .oc2-pill, .orders-dark .oc2-addr, .orders-dark .oc2-ctot{ color:#f1ece0; }
+.orders-dark .oc2-tot{ background:#1f1d1a; } .orders-dark .oc2-q, .orders-dark .oc2-pill{ background:#3a3731; border-color:#4a4640; }
+.orders-dark .oc2-note{ background:#4a3a10; color:#f5d98a; }
 .o-wa-btn{ display:inline-flex; align-items:center; gap:5px; margin-inline-start:8px; background:#25D366; color:#fff; border:none; border-radius:20px; padding:3px 10px; font-size:12px; font-weight:700; cursor:pointer; font-family:var(--body); vertical-align:middle; }
 .o-wa-btn:hover{ background:#1ebe57; }
 .o-items{ background:var(--paper-dim); border:1px solid var(--line); border-radius:10px; padding:10px 12px; margin-top:10px; }
@@ -2732,6 +2797,9 @@ html.dash-en .as-video, html.dash-en .dash-menu-dropdown .link-btn, html.dash-en
           <button class="link-btn" id="installDashBtn">💻 تثبيت لوحة التحكم كتطبيق</button>
           <button class="link-btn" id="ownerApkBtn" onclick="(function(){var a=document.createElement('a');a.href='menu-owner.apk';a.download='menu-owner.apk';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();})()">📱 تحميل تطبيق المالك للأندرويد</button>
           <button class="link-btn" id="ownerApkQrBtn" onclick="document.getElementById('ownerQrOverlay').style.display='flex'">📱 رمز QR لتطبيق المالك</button>
+          <button class="link-btn menu-win-dl" id="menuWinSetupBtn" onclick="(function(){var a=document.createElement('a');a.href='https://github.com/magzikopops-ui/menu/releases/download/menu-windows-v1/Menu-Setup-Win7-32bit-AutoSync-1.2.0.exe';a.download='Menu-Setup-Win7-32bit-AutoSync-1.2.0.exe';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();})()">⬇️ تثبيت برنامج ويندوز ٧ (٣٢ بت)</button>
+          <button class="link-btn menu-win-dl" id="menuWinPortableBtn" onclick="(function(){var a=document.createElement('a');a.href='https://github.com/magzikopops-ui/menu/releases/download/menu-windows-v1/Menu-Portable-Win7-32bit-AutoSync-1.2.0.exe';a.download='Menu-Portable-Win7-32bit-AutoSync-1.2.0.exe';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();})()">⬇️ نسخة محمولة لويندوز ٧ (٣٢ بت)</button>
+          <script>try{if(window.menuDesktop)document.querySelectorAll('.menu-win-dl').forEach(function(n){n.remove();});}catch(e){}</script>
           <button class="link-btn" id="dashStartupBtn">🚀 تشغيل اللوحة عند فتح الجهاز</button>
           <button class="link-btn" id="dashShortcutsBtn">⌨️ اختصارات لوحة المفاتيح</button>
           <button class="link-btn" id="guideVideoBtn">🎬 فيديو شرح الاستخدام</button>
@@ -7103,6 +7171,11 @@ async function openOrdersOverlay(){
           <button type="button" class="chip-btn hidden" id="ordersColsBtn" title="اختيار شكل الجدول والأعمدة">⚙️ شكل الجدول</button>
           <button type="button" class="chip-btn hidden" id="ordersItemsBtn" title="عرض الأصناف والكميات كاملة أو مختصرة في الجدول"></button>
           <button type="button" class="chip-btn" id="ordersViewBtn" title="تبديل طريقة العرض بين الكروت والجدول"></button>
+          <select id="ordersViewSelect" title="اختيار شكل عرض الطلبات" style="font-size:11px; padding:4px 8px; border-radius:999px; border:1px solid var(--line); background:var(--paper-dim); color:var(--stone); font-family:var(--body); font-weight:700;">
+            <option value="cards">عرض: كروت كلاسيكية</option>
+            <option value="newcards">عرض: كروت جديدة</option>
+            <option value="table">عرض: جدول</option>
+          </select>
           <button type="button" class="chip-btn" id="alertTonePreviewBtn">🔊 تجربة</button>
           <button type="button" class="chip-btn" id="autoPrintToggleBtn"></button>
           <button type="button" class="chip-btn" id="autoOpenOrdersBtn" title="فتح شاشة الطلبات تلقائيًا عند الدخول للوحة التحكم على هذا الجهاز"></button>
@@ -7308,7 +7381,7 @@ async function openOrdersOverlay(){
   };
   darkBtn.addEventListener('click', ()=>{ darkMode = !darkMode; dashPrefSet('ordDark', darkMode); applyDark(); });
   applyDark();
-  let viewMode = dashPrefGet('ordView', 'cards') === 'table' ? 'table' : 'cards';
+  let viewMode = (function(){ const v = dashPrefGet('ordView', 'cards'); return (v === 'table' || v === 'newcards') ? v : 'cards'; })();
   let itemsFull = dashPrefGet('ordItemsFull', true) !== false;
   const effView = ()=> viewMode; // الجدول متاح على كل الشاشات، وعلى الموبايل يُسحب أفقيًا
 
@@ -7418,6 +7491,104 @@ async function openOrdersOverlay(){
           </select>
           ${o.driver_id && driversById[o.driver_id] ? `<button type="button" class="o-wa-btn" data-action="sendDriverWa" data-order-id="${o.id}" title="إرسال تفاصيل الطلب للسائق عبر واتساب">📲 إرسال للسائق</button>` : ''}
         </div>` : ''}
+        ${isDone ? `<button type="button" class="o-expand-btn" data-action="toggleExpand">المزيد ▾</button>` : ''}
+      </div>`;
+  }
+
+
+  // ===== شكل "كروت جديدة" (اختياري): نفس البيانات والأزرار والإجراءات، بترتيب النموذجين المعتمدين، بلا أي كتابة جديدة =====
+  function orderNewCardHtml(o){
+    const d = new Date(o.created_at);
+    const time = fmtOrderTime(d);
+    const cur = getRestaurantCurrency(restaurant);
+    const status = o.status || 'pending';
+    const isDone = (status === 'delivered' || status === 'cancelled');
+    const fresh = isNewOrder(o);
+    const typeCls = o.order_type === 'dine_in' ? 'o-t-dine' : (o.order_type === 'pickup' ? 'o-t-pickup' : 'o-t-delivery');
+    const typeLabel = o.order_type === 'dine_in' ? orderTypeLabel(o) : (o.order_type === 'pickup' ? 'استلام' : 'توصيل');
+    const rowClasses = ['order-row', 'oc2', typeCls, fresh ? 'is-new' : '', isToday(o) ? 'is-today' : '', isDone ? 'is-done' : '', flashIds.has(o.id) ? 'o-flash' : ''].filter(Boolean).join(' ');
+    const lines = itemsByOrder[o.id] || [];
+    const isOnlinePay = o.payment_method === 'wallet' || o.payment_method === 'instapay';
+    const payLabel = o.payment_method === 'wallet' ? (o.payment_detail || restaurant.wallet_label || 'محفظة') : (o.payment_method === 'instapay' ? (o.payment_detail || 'إنستاباي') : '');
+    const paid = o.payment_status === 'paid';
+    const payChip = isOnlinePay ? `<span class="oc2-chip ${paid ? 'pay-ok' : 'pay-wait'}">${escapeHtml(payLabel)}: ${paid ? 'تم الدفع' : 'بانتظار الدفع'}</span>` : '';
+    const ratingChip = o.rating_stars ? `<span class="oc2-chip rate" title="${o.rating_comment ? escapeHtml(o.rating_comment) : ''}">${'★'.repeat(o.rating_stars)}${'☆'.repeat(5 - o.rating_stars)}</span>` : '';
+    const printedChip = o.printed_at ? '<span class="oc2-chip pay-ok">تمت الطباعة</span>' : '';
+    const unseenChip = unseenAtOpenIds.has(o.id) ? '<span class="oc2-chip pay-wait">لم يُفتح بعد</span>' : '';
+    const markPaidHtml = (isOnlinePay && !paid) ? `<button type="button" class="btn-export-sm" data-action="markPaid" data-order-id="${o.id}" style="margin-top:8px;">✅ تأكيد استلام الدفع</button>` : '';
+    const pill = (phone)=>{
+      const clean = String(phone || '').replace(/[^\d+]/g, '');
+      if(!clean) return '';
+      const wa = toEgyptWaDigits(phone);
+      return `${wa ? `<a class="oc2-pill" href="https://wa.me/${wa}" target="_blank" rel="noopener" onclick="event.stopPropagation()">واتساب</a>` : ''}<a class="oc2-pill" href="tel:${clean}" onclick="event.stopPropagation()">اتصال</a>`;
+    };
+    const itemsHtml = lines.length ? lines.map(l=>{
+      const q = Number(l.quantity) || 0;
+      const unit = l.price != null ? Number(l.price) : null;
+      const sub2 = [l.item_note ? escapeHtml(l.item_note) : '', l.addons_label ? 'إضافة ' + escapeHtml(l.addons_label) : ''].filter(Boolean).join(' · ');
+      return `<div class="oc2-item">
+        <div class="oc2-itx"><b>${escapeHtml(l.item_name)}</b>${sub2 ? `<small>${sub2}</small>` : ''}</div>
+        <span class="oc2-q">×${escapeHtml(String(l.quantity))}</span>
+        <div class="oc2-lp">${unit != null ? `${(unit * q).toFixed(2)}${q > 1 ? `<small>${unit.toFixed(2)} للواحد</small>` : ''}` : ''}</div>
+      </div>`;
+    }).join('') : (isFreshOrder(o) ? '<div class="oc2-item"><div class="oc2-itx"><small>⏳ جارِ تحميل الأصناف...</small></div></div>' : '');
+    const disc = Number(o.discount_amount) || 0, fee = Number(o.delivery_fee) || 0;
+    const sub = o.subtotal != null ? Number(o.subtotal) : (o.total != null ? Number(o.total) - fee + disc : null);
+    const sumRows = (o.total != null && sub != null && !isNaN(sub)) ? `
+        ${(disc > 0 || fee > 0) ? `<div><span>المجموع الفرعي</span><span>${sub.toFixed(2)} ${cur}</span></div>` : ''}
+        ${disc > 0 ? `<div class="d"><span>${o.coupon_code ? 'كوبون ' + escapeHtml(o.coupon_code) : 'خصم الكوبون'}</span><span>- ${disc.toFixed(2)} ${cur}</span></div>` : ''}
+        ${fee > 0 ? `<div><span>رسوم التوصيل</span><span>${fee.toFixed(2)} ${cur}</span></div>` : ''}
+        <div class="g"><span>الإجمالي</span><span>${Number(o.total).toFixed(2)} ${cur}</span></div>` : '';
+    const addrParts = [o.city, o.area, o.address].filter(Boolean).map(escapeHtml).join('، ');
+    const addrHtml = (o.order_type === 'delivery' || (o.order_type !== 'pickup' && o.order_type !== 'dine_in')) && (addrParts || mapLink(o)) ? `<div class="oc2-addr">${addrParts} ${mapLink(o)}</div>` : '';
+    let prepHtml = '';
+    if((status === 'pending' || status === 'preparing') && o.estimated_ready_at){
+      const readyAt = new Date(o.estimated_ready_at);
+      const diffMin = Math.round((readyAt - new Date()) / 60000);
+      const timeLabel = readyAt.toLocaleTimeString('en-US', { hour:'2-digit', minute:'2-digit' });
+      let cls = 'ok', lbl = `جاهز الساعة ${timeLabel}`;
+      if(diffMin < 0){ cls = 'late'; lbl = `متأخر ${Math.abs(diffMin)} دقيقة عن الموعد المتوقع (${timeLabel})`; }
+      else if(diffMin <= 5){ cls = 'near'; lbl = `قرّب الموعد: جاهز الساعة ${timeLabel}`; }
+      prepHtml = `<div class="oc2-prep ${cls}"><span>${lbl}</span><button type="button" class="oc2-pill" data-action="prepMinus" data-order-id="${o.id}">-5</button><button type="button" class="oc2-pill" data-action="prepPlus" data-order-id="${o.id}">+5</button></div>`;
+    }
+    const finalLocked = isDone;
+    return `
+      <div class="${rowClasses}" data-order-id="${o.id}">
+        ${fresh ? '<span class="oc2-newtag">جديد</span>' : ''}
+        <div class="oc2-top">
+          <div class="oc2-id">
+            <div class="oc2-num">${o.order_number != null ? '#' + o.order_number : ''}</div>
+            <div class="oc2-cn">${escapeHtml(o.customer_name)}</div>
+            <div class="oc2-sub">${time} &nbsp;|&nbsp; ${waitBadgeHtml(o)}</div>
+          </div>
+          <div class="oc2-bd"><span class="status-badge ${status}">${STATUS_LABELS[status] || status}</span><span class="oc2-chip ty">${typeLabel}</span>${payChip}${ratingChip}${printedChip}${unseenChip}</div>
+        </div>
+        <div class="oc2-body">
+          <div class="oc2-sep"></div>
+          <div class="oc2-contact"><span class="o-phone">${escapeHtml(o.customer_phone)}</span>${pill(o.customer_phone)}${o.secondary_phone ? `<span class="o-phone">${escapeHtml(o.secondary_phone)}</span>${pill(o.secondary_phone)}` : ''}<button type="button" class="oc2-pill" data-action="sendMenuWa" data-phone="${escapeHtml(o.customer_phone)}" data-name="${escapeHtml(o.customer_name)}" title="إرسال رابط المنيو للعميل عبر واتساب">إرسال المنيو</button>${restaurant.restriction_print_disabled ? '' : `<button type="button" class="oc2-pill" data-action="printReceipt" data-order-id="${o.id}" title="طباعة الطلب / Print Order">طباعة الطلب</button>`}</div>
+          ${addrHtml}
+          ${markPaidHtml}
+          ${itemsHtml ? `<div class="oc2-sep"></div>${itemsHtml}` : ''}
+          <div class="oc2-bottom">${sumRows ? `<div class="oc2-sep"></div><div class="oc2-tot">${sumRows}</div>` : ''}
+          ${o.notes ? `<div class="oc2-note">ملاحظة: ${escapeHtml(o.notes)}</div>` : ''}</div>
+        </div>
+        ${isDone && o.total != null ? `<div class="oc2-ctot"><span>الإجمالي</span><span>${Number(o.total).toFixed(2)} ${cur}</span></div>` : ''}
+        ${prepHtml}
+        ${NEXT_STATUS[status] ? `<div class="o-next-row"><button type="button" class="o-next-btn" data-action="nextStatus" data-to="${NEXT_STATUS[status].to}">${NEXT_STATUS[status].label}</button></div>` : ''}
+        <div class="oc2-sec">
+          <select class="status-select o-secondary" data-action="statusSelect" ${restaurant.restriction_status_wa_disabled ? '' : 'data-wa-hint="1"'} ${finalLocked ? 'disabled title="لا يمكن تغيير حالة الطلب بعد أن أصبح نهائيًا"' : ''}>
+            <option value="pending" ${status==='pending' ? 'selected' : ''}>قيد الانتظار</option>
+            <option value="preparing" ${status==='preparing' ? 'selected' : ''}>قيد التجهيز</option>
+            <option value="ready" ${status==='ready' ? 'selected' : ''}>جاهز</option>
+            <option value="delivered" ${status==='delivered' ? 'selected' : ''}>تم التسليم</option>
+            <option value="cancelled" ${status==='cancelled' ? 'selected' : ''}>ملغي</option>
+          </select>
+          ${o.order_type !== 'pickup' ? `<select class="status-select o-secondary" data-action="driverSelect">
+            <option value="">🚴 بدون سائق معيّن</option>
+            ${Object.values(driversById).map(dr=> `<option value="${dr.id}" ${o.driver_id === dr.id ? 'selected' : ''}>${escapeHtml(dr.name)}${!dr.is_active ? ' (غير نشط)' : ''}</option>`).join('')}
+          </select>` : ''}
+        </div>
+        ${(o.order_type !== 'pickup' && o.driver_id && driversById[o.driver_id]) ? `<button type="button" class="oc2-pill o-secondary" data-action="sendDriverWa" data-order-id="${o.id}" style="margin-top:8px;">إرسال للسائق</button>` : ''}
         ${isDone ? `<button type="button" class="o-expand-btn" data-action="toggleExpand">المزيد ▾</button>` : ''}
       </div>`;
   }
@@ -7901,15 +8072,19 @@ async function openOrdersOverlay(){
         const rx = RANK[x[0].status || 'pending'] ?? 3, ry = RANK[y[0].status || 'pending'] ?? 3;
         return rx - ry || x[1] - y[1];
       }).map(x=> x[0]);
-      wrap.innerHTML = sorted.map(orderRowHtml).join('');
+      wrap.innerHTML = sorted.map(viewMode === 'newcards' ? orderNewCardHtml : orderRowHtml).join('');
     }
     attachRowHandlers();
   }
 
   const viewBtn = overlay.querySelector('#ordersViewBtn');
+  const viewSel = overlay.querySelector('#ordersViewSelect');
   const itemsBtn = overlay.querySelector('#ordersItemsBtn');
   const refreshViewBtn = ()=>{
     viewBtn.textContent = viewMode === 'table' ? '▦ عرض الكروت' : '☰ عرض جدول';
+    viewBtn.classList.add('hidden'); // الزر القديم يبقى في الصفحة؛ الاختيار الآن من القائمة بجواره
+    viewSel.value = viewMode;
+    overlay.querySelector('.orders-modal').classList.toggle('oc-new', viewMode === 'newcards');
     itemsBtn.classList.toggle('hidden', viewMode !== 'table');
     overlay.querySelector('#ordersColsBtn').classList.toggle('hidden', viewMode !== 'table');
     itemsBtn.textContent = itemsFull ? '📋 الأصناف: كاملة' : '📋 الأصناف: مختصرة';
@@ -7919,6 +8094,7 @@ async function openOrdersOverlay(){
 
   refreshViewBtn();
   viewBtn.addEventListener('click', ()=>{ viewMode = viewMode === 'table' ? 'cards' : 'table'; dashPrefSet('ordView', viewMode); refreshViewBtn(); renderList(); });
+  viewSel.addEventListener('change', ()=>{ viewMode = (viewSel.value === 'table' || viewSel.value === 'newcards') ? viewSel.value : 'cards'; dashPrefSet('ordView', viewMode); refreshViewBtn(); renderList(); });
   overlay.querySelector('#ordersSummary').addEventListener('click', (e)=>{
     const chipEl = e.target.closest('[data-sfilter]'); if(!chipEl) return;
     const v = chipEl.dataset.sfilter;
@@ -21647,6 +21823,8 @@ Object.assign(DASH_EN, {"اختر باقة الاشتراك": "Choose a subscrip
 Object.assign(DASH_EN, {"إخفاء مؤقتًا (نفذت الكمية)": "Temporarily hide (out of stock)", "نسخ": "Copy", "صفارة (افتراضي)": "Siren (default)", "جرس": "Bell", "نغمة هادئة": "Soft tone", "نبضة سريعة": "Quick pulse", "تفعيل الطباعة التلقائية هنا خاص بهذا الجهاز/المتصفح فقط (مثلًا شاشة المطبخ). سيفتح المتصفح نافذة الطباعة تلقائيًا مع كل طلب جديد، وستحتاج إلى الضغط على \"طباعة\" فيها، إلا إذا ضبطت المتصفح على وضع \"kiosk printing\" الذي يطبع مباشرة من دون نافذة — استشر الدعم الفني إذا احتجت إلى ضبط الجهاز بهذه الطريقة": "Enabling auto-print here applies to this device/browser only (e.g. the kitchen screen). The browser will open the print window automatically for every new order, and you will need to click \"Print\" in it, unless you set the browser to \"kiosk printing\" mode, which prints directly without a window — consult technical support if you need to set up the device this way", "جاهزة": "Ready", "قيد التنفيذ": "In progress", "الإجمالي (بدون الملغي)": "Total (excluding cancelled)", "الأصناف: كاملة": "Items: full", "الأصناف: مختصرة": "Items: compact", "عرض الكروت": "Cards view", "عرض جدول": "Table view", "الأصناف": "Items", "المنتجات": "Products", "اكتبها كما تريد أن تظهر للعميل بالضبط. أمثلة: EGP، SR، ريال، درهم، دينار، ج": "Type it exactly as you want it shown to the customer. Examples: EGP, SR, riyal, dirham, dinar", "رقم بصيغة دولية: 201154361888": "Number in international format: 201154361888", "(يظهر للعميل - اتصال)": "(shown to the customer — call)", "على ماسنجر (اختياري — لإرسال الطلب عبر ماسنجر)": "on Messenger (optional — to receive orders via Messenger)", "على تليجرام (اختياري — لإرسال الطلب عبر تليجرام)": "on Telegram (optional — to receive orders via Telegram)", "مثال: mypage": "Example: mypage", "مثال: mystore": "Example: mystore", "يوزرنيم حسابك أو قناتك في تليجرام من غير @. مثال: mystore": "Your Telegram account or channel username without @. Example: mystore", "لتفعيل الإشعار: احفظ رقم": "To enable the notification: save the number", "في هاتفك، وأرسل إليه عبر واتساب رسالة نصها بالإنجليزية تمامًا": "on your phone, and send it a WhatsApp message with exactly this English text", "، وسيصلك رد برسالة تحتوي على الرمز الخاص بك (apikey). أدخل رقمك ورمزك أدناه": ", and you will receive a reply with your own code (apikey). Enter your number and code below", "رقم واتساب بصيغة دولية: 201154361888": "WhatsApp number in international format: 201154361888", "الرمز (apikey) الذي وصلك من البوت": "The code (apikey) you received from the bot", "مفيد إذا أردت تقليل الحد الأدنى تشجيعًا للدفع أونلاين، أو زيادته لتقليل التحويلات الصغيرة": "Useful if you want to lower the minimum to encourage online payment, or raise it to reduce small transfers", "مثال: 100": "Example: 100", "مثال: 50": "Example: 50", "مثال: 300": "Example: 300", "مثال: 30": "Example: 30", "مثال: 500": "Example: 500", "مثال: 10": "Example: 10", "مثال: 5": "Example: 5", "مثال: 20": "Example: 20", "رسوم توصيل افتراضية لمنطقة": "Default delivery fee for the zone", "غير مدرجة": "not listed", "عند اختيار العميل": "when the customer selects", "منطقتي غير موجودة": "My zone is not listed", "أثناء الطلب، يمكن إظهار رسوم تقديرية بدلًا من تركها غير محددة، ويمكن تعديلها لاحقًا عند تأكيد الطلب": "During ordering, an estimated fee can be shown instead of leaving it unspecified, and it can be adjusted later when the order is confirmed", "لا توجد مناطق مضافة بعد — أضف مناطق أولًا من": "No zones added yet — add zones first from", "لاستخدام هذا الخيار": "to use this option", "إظهار الصنف المتوقف بعلامة «نفذ»": "Show the stopped item with a \"Sold out\" mark", "عند تفعيلها، الصنف الذي تضغط عليه": "When enabled, the item you press", "يبقى ظاهرًا للعميل بصورة رمادية وعلامة «نفذ» ودون زر إضافة، بدلًا من أن يختفي من المنيو": "stays visible to the customer as a gray image with a \"Sold out\" mark and no add button, instead of disappearing from the menu", "يمكنك إضافة أكثر من محفظة (فودافون كاش، اتصالات كاش، أورنج كاش...) وسيختار العميل منها وقت الدفع": "You can add more than one wallet (Vodafone Cash, Etisalat Cash, Orange Cash...) and the customer will choose from them when paying", "مطلوب": "Required", "جارِ الضغط": "Compressing", "تأكيد وتطبيق": "Confirm and apply", "لوحة المنيو": "Menu dashboard", "اضغط زر «نسخ العنوان» بالأسفل": "Press the \"Copy address\" button below", "افتح تبويباً جديداً في المتصفح والصق العنوان ثم Enter": "Open a new browser tab, paste the address, then press Enter", "اضغط بزر الفأرة الأيمن على أيقونة «لوحة تحكم منيو m@g»": "Right-click the \"m@g Menu dashboard\" icon", "اختر «Start app when you sign in» (بدء التطبيق عند تسجيل الدخول)": "Choose \"Start app when you sign in\"", "افتح المنيو من متصفح Safari (وليس أي متصفح آخر)": "Open the menu in Safari (not any other browser)", "اضغط على زر المشاركة ⬆️ الموجود أسفل الشاشة": "Tap the Share button ⬆️ at the bottom of the screen", "اختر": "Choose", "إضافة إلى الشاشة الرئيسية": "Add to Home Screen", "اضغط": "Tap", "في الأعلى": "at the top", "اضغط على قائمة المتصفح (☰) في الأسفل أو الأعلى": "Tap the browser menu (☰) at the bottom or top", "إضافة صفحة إلى": "Add page to", "الشاشة الرئيسية": "Home screen", "اضغط على قائمة المتصفح (⋮)": "Tap the browser menu (⋮)", "تثبيت": "Install", "أو": "or", "اضغط على قائمة المتصفح (⋮) أعلى الشاشة": "Tap the browser menu (⋮) at the top of the screen", "تثبيت التطبيق": "Install app", "في Chrome أو Edge: اضغط أيقونة التثبيت 💻 في نهاية شريط العنوان، أو من قائمة المتصفح (⋮) اختر": "In Chrome or Edge: click the install icon 💻 at the end of the address bar, or from the browser menu (⋮) choose", "في Safari على ماك: من قائمة File اختر": "In Safari on Mac: from the File menu choose", "بعدها ستجد اللوحة كتطبيق مستقل في قائمة التطبيقات أو سطح المكتب": "After that you will find the dashboard as a standalone app in the apps list or on the desktop", "بعدها ستجد المنيو كتطبيق مستقل في قائمة التطبيقات أو سطح المكتب": "After that you will find the menu as a standalone app in the apps list or on the desktop", "افتح المنيو من متصفح على موبايلك (Chrome أو Safari)": "Open the menu in a browser on your phone (Chrome or Safari)", "من قائمة المتصفح اختر": "From the browser menu choose", "سماح / Allow": "Allow", "تم تفعيل التنبيهات ✅": "Notifications enabled ✅", "ستصلك رسالة سطح مكتب مع كل طلب جديد طالما المتصفح مفتوح": "You will get a desktop message for every new order as long as the browser is open", "اضغط على أيقونة القفل 🔒 (أو ⓘ) بجانب رابط الموقع فوق في المتصفح": "Click the lock icon 🔒 (or ⓘ) next to the site address at the top of the browser", "دوّر على": "Look for", "وحوّلها لـ": "and change it to", "ارجع للصفحة واعمل تحديث (Reload)": "Go back to the page and reload it", "تأكد أن وضع": "Make sure that", "في Windows مغلق": "in Windows is turned off", "جرّب تصغير نافذة Chrome بدلًا من إغلاقها": "Try minimizing the Chrome window instead of closing it", "تجربة الإشعار 🔔": "Notification test 🔔", "إذا شاهدت هذه الرسالة، فإن التنبيهات تعمل بشكل سليم": "If you see this message, notifications are working properly", "شهري": "Monthly", "شهريًا": "monthly", "ربع سنوي": "Quarterly", "كل 3 شهور": "every 3 months", "سنوي": "Yearly", "سنويًا": "yearly", "أفضل قيمة": "Best value", "شهور": "months", "كل": "every", "تم نسخ رابط الدفع": "Payment link copied", "تم نسخ رقم فودافون كاش": "Vodafone Cash number copied", "متاح في باقة PRO فقط": "Available on the PRO plan only", "التقارير (أكتر الأصناف مبيعًا، أوقات الذروة، العملاء، والتصدير) متاحة في باقة PRO فقط": "Reports (best-selling items, peak times, customers, and export) are available on the PRO plan only", "استيراد/تصدير Excel متاح في باقة PRO فقط": "Excel import/export is available on the PRO plan only", "اشتراكك: متبقي": "Your subscription: remaining", "تجربتك المجانية: متبقي": "Your free trial: remaining", "بعد إتمام التحويل بمبلغ": "After completing the transfer of", "، اضغط الزر بالأسفل لإرسال إثبات الدفع عبر واتساب وسيتم تفعيل باقتك خلال وقت قصير": ", press the button below to send the payment proof via WhatsApp and your plan will be activated shortly", "أيام": "days", "يومًا": "days", "غدًا": "tomorrow", "خلال يومين": "within 2 days", "خلال": "within", "منذ": "ago", "دقائق": "minutes", "دقيقة": "minute", "ساعات": "hours", "صنف آخر": "more item", "صنفان آخران": "2 more items", "أصناف أخرى": "more items", "صنفًا آخر": "more items", "بدون اسم": "No name", "عميل غير نشط": "Inactive customer", "خيار": "option", "استخدام": "uses", "خصم": "discount", "يوجد كود بنفس الاسم بالفعل": "A code with the same name already exists", "تعذر إضافة الكود": "Couldn't add the code", "متغيّر (اختيار واحد)": "Variant (single choice)", "إضافة (اختيار متعدد)": "Add-on (multiple choice)", "عملاء": "Customers", "عناوين": "addresses", "أرقام هاتف": "phone numbers", "الرقم": "The number", "الافتراضي": "default", "هو الذي يرتبط به واتساب والطلبات الجديدة، أما باقي الأرقام فهي للتواصل فقط": "is the one linked to WhatsApp and new orders; the other numbers are for contact only", "نفس رقم الهاتف": "same phone number", "نفس الاسم": "same name", "أو اختر العميلين يدويًا. ستُجمع جميع أرقامه وعناوينه في سجل واحد، وسيُحذف العميل الآخر نهائيًا": "or choose the two customers manually. All their numbers and addresses will be combined into one record, and the other customer will be permanently deleted", "أرقام الهاتف الإضافية": "Additional phone numbers", "العناوين الإضافية": "Additional addresses", "تاريخ التسجيل": "Registration date", "أُضيف العميل لكن تعذر دمجه تلقائيًا — يمكنك دمجه يدويًا من": "The customer was added but could not be merged automatically — you can merge manually from", "سجّل عملاءك يدويًا أو استورد ملف إكسيل بعمودين بالترتيب": "Register your customers manually or import an Excel file with two columns in this order", "، وابعتلهم رسالة ترحيبية ورابط المنيو على واتساب بضغطة واحدة": ", and send them a welcome message and the menu link on WhatsApp with one click", "ابدأ التجهيز": "Start preparing", "العميل بدون هاتف وعنوان (بياناته في النافذة)": "Customer without phone and address (details in the window)", "الهاتف والعنوان ظاهرين في الجدول": "Phone and address are shown in the table", "الأصناف والحالة فقط بدون أسعار وعناوين": "Items and status only, without prices and addresses", "العنوان والهاتف والحالة للسائق": "Address, phone and status for the driver", "إجمالي الأصناف في الطلبات الجارية (قيد الانتظار وقيد التجهيز) —": "Total items in current orders (waiting and preparing) —", "تم تحديد": "Selected", "تغيير حالة": "Change the status of", "طلب إلى «": "orders to \"", "تم تحديث": "Updated", "تم تعيين السائق": "Driver assigned", "تم إلغاء تعيين السائق": "Driver unassigned", "المعروض: آخر": "Showing: last", "طلب — اضغط «تحميل طلبات أقدم» لعرض الباقي": "orders — press \"Load older orders\" to see the rest", "تصدير": "Export", "آخر": "Last", "قرّب الموعد — جاهز الساعة": "Close to the deadline — ready at", "دقيقة عن الموعد المتوقع (": "minutes past the expected time (", "ص": "AM", "س": "h", "د": "min", "قديمة": "Old", "لا توجد بيانات كافية في هذه الفترة بعد": "Not enough data in this period yet", "لا توجد بيانات كافية بعد (يلزم وجود طلبات توصيل بمناطق مسجّلة)": "Not enough data yet (delivery orders with registered zones are required)", "هذه الإحصائية ثابتة ولا تتأثر بحذف الطلبات القديمة": "This statistic is fixed and is not affected by deleting old orders", "هذه الأرقام تشمل الطلبات المحذوفة أيضًا ولا تتأثر بحذف الطلبات القديمة": "These numbers include deleted orders as well and are not affected by deleting old orders", "ارتفعت مبيعاتك في آخر 7 أيام بنسبة": "Your sales rose in the last 7 days by", "انخفضت مبيعاتك في آخر 7 أيام بنسبة": "Your sales dropped in the last 7 days by", "ارتفعت زيارات المنيو في آخر 7 أيام بنسبة": "Menu visits rose in the last 7 days by", "انخفضت زيارات المنيو في آخر 7 أيام بنسبة": "Menu visits dropped in the last 7 days by", "% مقارنةً بالأسبوع السابق (": "% compared to the previous week (", "مقابل": "vs", "زيارة).": "visits).", "لا توجد أي طلبات مسجّلة في آخر 3 أيام — يُستحسن أن تتأكد من أن المنيو وطرق الدفع تعمل بشكل سليم": "There are no orders recorded in the last 3 days — it is advisable to make sure the menu and payment methods are working properly", "% من طلباتك تتركّز في ساعة واحدة (": "% of your orders are concentrated in a single hour (", ":00) — انتبه إلى التجهيز في ذلك الوقت": ":00) — pay attention to preparation at that time", "مبيعاته قلّت": "its sales decreased by", "% في آخر 14 يوم (": "% in the last 14 days (", "قطعة) — يستاهل مراجعة": "pcs) — worth reviewing", "مبيعاته زادت": "its sales increased by", "قطعة) — استفد من هذا الاتجاه": "pcs) — take advantage of this trend", "لا توجد حتى الآن بيانات كافية لعرض رؤى تلقائية — ستظهر بمجرد تراكم عدد أكبر من الطلبات": "There is not enough data yet to show automatic insights — they will appear once more orders accumulate", "الرسم البياني اليومي للزيارات متاح في باقة PRO فقط": "The daily visits chart is available on the PRO plan only", "جارِ تجهيز التقرير": "Preparing the report", "تقفيل يوم": "Day close", "أضف 5 من": "Add 5", "على الأقل (": "at least (", "أضف صورًا لـ": "Add images for", "مخفية عن العميل حاليًا": "hidden from the customer currently", "بدون صورة": "without an image", "حجز جديد من": "New reservation from", "حجز جديد": "New reservation", "مؤكد": "Confirmed", "تم الحضور": "Attended", "لم يحضر": "No-show", "بتاريخ": "on", "تأكيد + واتساب": "Confirm + WhatsApp", "رفض": "Reject", "حضر": "Attended", "تقييم": "Rating", "تقييم لـ": "Rating for", "عند التفعيل يظهر زر «احجز طاولة» في المنيو العام": "When enabled, the \"Book a table\" button appears in the public menu", "يشمل الترتيب الأول والثاني الأصناف التي وصل عدد تقييماتها إلى": "The first and second rankings include items whose number of ratings reached", "على الأقل. ويُحسب التقييم الظاهر للعميل على المنيو بالقاعدة نفسها": "at least. The rating shown to the customer on the menu is calculated by the same rule", "اختر فترة واضغط": "Choose a period and press", "الراكدة": "stagnant", "جميع أصنافك طُلبت خلال آخر": "All your items were ordered in the last", "الراكدة:": "Stagnant:", "الأول": "First", "تقرير المبيعات": "Sales report", "الأحد": "Sunday", "الإثنين": "Monday", "الثلاثاء": "Tuesday", "الأربعاء": "Wednesday", "الخميس": "Thursday", "الجمعة": "Friday", "السبت": "Saturday", "متكرر": "Returning", "رقم الهاتف": "Phone number", "الطلبات الملغية": "Cancelled orders", "تقرير شهري —": "Monthly report —", "% عن نفس الفترة من الشهر الماضي": "% vs the same period last month", "تقرير المبيعات الشهري —": "Monthly sales report —", "· تم إنشاؤه بتاريخ": "· generated on", "الأكثر مبيعًا هذا الشهر": "Best-selling this month", "التاريخ والوقت": "Date & time", "رقم هاتف إضافي": "Additional phone number", "المدينة": "City", "عدد القطع": "Piece count", "ملاحظات": "Notes", "نقدًا": "Cash", "محفظة إلكترونية": "E-wallet", "هذا الشهر": "This month", "الشهر الماضي": "Last month", "· أُنشئ بتاريخ": "· created on", "كل الطلبات في الفترة المحددة بجميع حالاتها — اضغط + لعرض أصناف الطلب": "All orders in the selected period in all statuses — press + to view the order items", "بحث برقم الطلب، اسم العميل، أو الهاتف": "Search by order number, customer name, or phone", "لا توجد طلبات في هذه الفترة": "No orders in this period", "طريقة الدفع": "Payment method", "إجمالي القيمة (بدون الملغي)": "Total value (excluding cancelled)", "تقرير إجمالي المبيعات": "Total sales report", "ملخص المبيعات في الفترة المحددة (الطلبات الملغية غير محسوبة في المبيعات)": "Sales summary for the selected period (cancelled orders are not counted in sales)", "حسب الحالة": "By status", "الملغي": "Cancelled", "النسبة": "Percentage", "تقرير تفاصيل المبيعات": "Sales details report", "كل طلب مبيع على حدة مع الخصم والتوصيل — اضغط + لعرض الأصناف وأسعارها": "Each sales order separately with discount and delivery — press + to view items and their prices", "بحث برقم الطلب أو اسم العميل": "Search by order number or customer name", "تعذر تحميل الحسابات": "Couldn't load accounts", "حسابات متاحة في باقتك": "accounts available in your plan", "يجب أن يتكون اسم المستخدم من حروف إنجليزية أو أرقام (من 3 إلى 20 حرفًا)، دون مسافات": "The username must consist of English letters or numbers (3 to 20 characters), without spaces", "يجب أن تتكون كلمة المرور من 6 أحرف على الأقل": "The password must be at least 6 characters", "بلغت الحد الأقصى لعدد حسابات الكاشير في باقتك الحالية (": "You reached the maximum number of cashier accounts in your current plan (", "). يمكنك ترقية الباقة أو حذف حساب موجود أولًا": "). You can upgrade the plan or delete an existing account first", "جاري الإضافة": "Adding", "تعذر إنشاء الحساب": "Couldn't create the account", "حدث خطأ غير متوقع، يرجى المحاولة مرة أخرى": "An unexpected error occurred, please try again", "نسخة كاملة من بيانات": "A full copy of the data of", "جاري تجهيز النسخة الاحتياطية": "Preparing the backup", "تم تنزيل النسخة الاحتياطية بنجاح": "Backup downloaded successfully", "حدث خطأ أثناء تجهيز النسخة الاحتياطية، يرجى المحاولة مرة أخرى": "An error occurred while preparing the backup, please try again", "جاري تجهيز المعاينة": "Preparing the preview", "غير معروف": "Unknown", "تاريخ النسخة الاحتياطية": "Backup date", "فئة،": "categories,", "منطقة توصيل،": "delivery zones,", "هل أنت متأكد من رغبتك في المتابعة؟": "Are you sure you want to continue?", "جاري استعادة النسخة الاحتياطية": "Restoring the backup", "تمت الاستعادة بنجاح —": "Restored successfully —", "طلب،": "orders,", "صنف،": "items,", "سيتم حذف الطلبات وتفاصيلها نهائيًا، لكن ستبقى إحصائيات عدد الطلبات وقيمتها محفوظة حتى بعد الحذف": "The orders and their details will be permanently deleted, but the order count and value statistics will remain saved even after deletion", "سيتم حذف جميع طلبات اليوم نهائيًا. هذا الإجراء لا يمكن التراجع عنه": "All of today's orders will be permanently deleted. This action cannot be undone", "سيتم حذف الطلب المحدد برقمه نهائيًا. هذا الإجراء لا يمكن التراجع عنه": "The order with the specified number will be permanently deleted. This action cannot be undone", "من فضلك أدخل عدد أيام صحيح": "Please enter a valid number of days", "من فضلك أدخل رقم طلب صحيح": "Please enter a valid order number", "من فضلك أدخل البريد الإلكتروني وكلمة المرور للتأكيد": "Please enter the email and password to confirm", "البريد الإلكتروني لا يطابق حساب الدخول الحالي": "The email does not match the current sign-in account", "هل أنت متأكد من حذف كل طلبات اليوم؟ هذا الإجراء لا يمكن التراجع عنه": "Are you sure you want to delete all of today's orders? This action cannot be undone", "كلمة المرور غير صحيحة": "The password is incorrect", "جارِ التصدير": "Exporting", "جارِ الحذف": "Deleting", "تعذر حذف الطلبات، حاول مرة أخرى": "Couldn't delete the orders, please try again", "تم حذف": "Deleted", "لم يتم العثور على طلب بهذا الرقم": "No order found with this number", "تعذر حذف الطلب، حاول مرة أخرى": "Couldn't delete the order, please try again", "بنجاح": "successfully", "سيتم فحص جميع صور الشعار والأصناف الخاصة بك، وسيحدث ما يلي": "All your logo and item images will be scanned, and the following will happen", "أي ملف صورة غير مرتبط بصنف أو شعار حاليًا (بقي من صور محذوفة سابقًا) سيُحذف نهائيًا لتوفير المساحة": "Any image file not currently linked to an item or logo (left over from previously deleted images) will be permanently deleted to save space", "أي صورة لا تزال بالنظام القديم (غير مضغوطة بأحدث طريقة) سيُعاد ضغطها تلقائيًا وتقليل حجمها": "Any image still in the old format (not compressed with the latest method) will be recompressed automatically and reduced in size", "هذه العملية آمنة على الصور الظاهرة حاليًا في المنيو، وقد تستغرق بعض الوقت حسب عدد الأصناف": "This process is safe for the images currently shown in the menu, and may take some time depending on the number of items", "ملفات غير مستخدمة تم حذفها": "Unused files deleted", "يجب أن تكون كلمة المرور 6 أحرف على الأقل": "The password must be at least 6 characters", "كلمتا المرور غير متطابقتين": "The passwords do not match", "تعذر تغيير كلمة المرور": "Couldn't change the password", "الحساب معلّق": "Account suspended", "منتهي منذ": "Expired since", "ينتهي": "Ends", "نشط حتى": "Active until", "شعار": "Logo", "بالإنجليزية (اختياري)": "in English (optional)", "عنوان": "Address", "دولة": "Country", "(تحدد توقيت مواعيد الفتح/القفل، وتحدد إظهار فودافون كاش/USSD)": "(sets the opening/closing time zone and whether Vodafone Cash/USSD is shown)", "رقم هاتف": "Phone number", "يوزر": "Username", "أوقات العمل (اختياري — اتركهما فاضيين ليكون": "Working hours (optional — leave both empty so that", "مفتوحًا طوال الوقت)": "stays open all the time)", "الفئة": "Category", "الاسم (عربي)": "Name (Arabic)", "الاسم (إنجليزي)": "Name (English)", "السعر قبل الخصم": "Price before discount", "طريقة الطلب بالوزن": "Weight ordering method", "أقل وزن مسموح (جرام)": "Minimum allowed weight (grams)", "الوصف": "Description", "رابط الصورة": "Image link", "بالوزن": "By weight", "أحجام متعددة": "Multiple sizes", "غير متاح": "Unavailable", "الإضافات والأسعار": "Add-ons & prices", "مجموعات الإضافات والمتغيرات": "Add-on & variant groups", "صف": "Row", "الفئة أو الاسم فارغ": "Category or name is empty", "نوع «أحجام» بدون أحجام وأسعار صالحة": "Type \"sizes\" without valid sizes and prices", "السعر غير صالح": "Invalid price", "فئة أو اسم أو سعر غير صالح": "Invalid category, name or price", "في نسختك الحالية": "in your current plan", "الأحجام": "Sizes", "الحالة ← متاح": "Status ← available", "الحالة ← غير متاح": "Status ← unavailable", "الاسم الإنجليزي": "English name", "إعدادات الوزن": "Weight settings", "الصورة": "Image", "الإضافات": "Add-ons", "تحديث": "Update", "بدون تغيير": "No change", "معاينة استيراد": "Import preview", "من إكسيل": "from Excel", "المطلوب تنفيذه": "Action to perform", "استيراد الآن": "Import now", "جارِ الاستيراد": "Importing", "بالعدد": "By count", "بالوزن أو بالمبلغ": "By weight or amount", "صورة محفوظة محليًا - لم تُرفع للتخزين بعد": "image stored locally — not uploaded to storage yet", "تضمين الصور": "Include images", "تضمين الأسعار": "Include prices", "إخفاء غير المتاح": "Hide unavailable", "التخطيط": "Layout", "قائمة (عمود واحد)": "List (one column)", "عمودان (بطاقات)": "Two columns (cards)", "ثلاثة أعمدة (بطاقات)": "Three columns (cards)", "أربعة أعمدة (بطاقات)": "Four columns (cards)", "صفحة غلاف بالشعار": "Cover page with the logo", "رمز QR للمنيو الإلكتروني في آخر الصفحة": "QR code for the online menu at the end of the page", "الخط": "Font", "حجم الخط": "Font size", "صغير": "Small", "متوسط": "Medium", "كبير": "Large", "كبير جداً": "Very large", "شكل العملة": "Currency format", "كما في الإعدادات": "As in settings", "شكل الأرقام": "Number format", "سيفتح نافذة الطباعة — اختر «حفظ كملف PDF» كوجهة للطباعة": "The print window will open — choose \"Save as PDF\" as the print destination", "تحميل": "Download", "الفئات المطلوبة": "Required categories", "متاح": "Available", "ظاهر للعملاء الآن": "Visible to customers now", "مخفي مؤقتًا عن العملاء": "Temporarily hidden from customers", "لا توجد فئات في القائمة بعد": "No categories in the list yet", "حذف فئة": "Delete category", "وكل": "and all", "بداخلها؟": "inside it?", "المفضلة": "Favorites", "مطاعم": "Restaurants", "كافيهات وحلويات": "Cafés & desserts", "متاجر": "Stores", "جزارة وغذائية": "Butcher & grocery", "مناسبات": "Occasions", "تخفيضات كبرى": "Big sales", "أسعار مميزة": "Special prices", "طازج يومياً": "Fresh daily", "العرض من": "Offer from", "العرض ساري حتى": "Offer valid until", "العرض يبدأ من": "Offer starts from", "تصميم بواسطة": "Designed by", "لا يوجد إعلان منشور حاليًا": "No announcement is currently published", "صمّم بوستر من «🖼️ بوستر» ثم اضغط «📣 نشر في المنيو»": "Design a poster from \"🖼️ Poster\" then press \"📣 Publish in menu\"", "حار": "Spicy", "اختيار الشيف": "Chef's choice", "مفضّل الزبائن": "Customer favorite", "كمية محدودة": "Limited quantity", "إطار مضيء": "Glowing frame", "إطار ذهبي": "Golden frame", "خلفية مميزة بشريط جانبي": "Highlighted background with a side stripe", "نبض لافت للنظر": "Eye-catching pulse", "زيادة بنسبة %": "Increase by %", "خفض بنسبة %": "Decrease by %", "زيادة بمبلغ ثابت": "Increase by a fixed amount", "خفض بمبلغ ثابت": "Decrease by a fixed amount", "تحديد سعر موحد": "Set a uniform price", "جارِ التراجع": "Undoing", "تراجع عن آخر تحديث": "Undo the last update", "تحديث الأسعار بالجملة": "Bulk price update", "نطاق التطبيق": "Application scope", "كل الأصناف (كل الفئات)": "All items (all categories)", "طريقة التحديث": "Update method", "تحديد سعر موحد لكل الأصناف المختارة": "Set a uniform price for all selected items", "النسبة المئوية (%)": "Percentage (%)", "تقريب الأسعار الناتجة لأقرب رقم صحيح": "Round resulting prices to the nearest whole number", "معاينة التغييرات": "Preview changes", "الحالي": "Current", "الجديد": "New", "رجوع للتعديل": "Back to edit", "آخر تحديث بالجملة": "Last bulk update", "يرجى إدخال قيمة صحيحة": "Please enter a valid value", "لا توجد أصناف في هذا النطاق": "No items in this scope", "إجمالي الأصناف المتأثرة": "Total affected items", "جارِ التحديث": "Updating", "تعذر حفظ ترتيب": "Couldn't save the order of", "تراجع": "Undo", "محدد": "selected", "إنهاء التحديد": "Finish selecting", "تم إظهار الأصناف المحددة": "The selected items were shown", "تم إخفاء الأصناف المحددة": "The selected items were hidden", "نقل": "Move", "إلى فئة": "to category", "الفئة الجديدة": "The new category", "في المنيو": "in the menu", "اختر الشارة والشكل اللذين سيظهران لعملائك على الأصناف المحددة. «بدون شارة / عادي» تُزيل التمييز": "Choose the badge and style that will appear to your customers on the selected items. \"No badge / Normal\" removes the highlight", "جارِ فحص": "Scanning", "ملف": "file", "جارِ تحسين الشعار": "Optimizing the logo", "جارِ تحسين الصور": "Optimizing images", "صيغة الصورة غير مدعومة. الصيغ المسموح بها: JPG أو JPEG أو PNG أو WEBP فقط": "Unsupported image format. Allowed formats: JPG, JPEG, PNG or WEBP only", "حجم الصورة كبير جدًا (الحد الأقصى": "The image is too large (maximum", "MB). من فضلك اختر صورة أصغر": "MB). Please choose a smaller image", "تعذرت قراءة الصورة": "Couldn't read the image", "حذف هذا": "Delete this", "(نسخة)": "(copy)", "(بالعربية)": "(in Arabic)", "هل تريد حذف صورة": "Do you want to delete the image of", "عميل": "customer", "العملاء": "Customers", "طلب": "order", "الإجمالي الفرعي": "Subtotal", "هذا الفرع فقط": "This branch only", "زيارة": "visits"});
 Object.assign(DASH_EN, {"تحميل تطبيق المالك للأندرويد": "Download the owner app for Android"});
 Object.assign(DASH_EN, {"رمز QR لتطبيق المالك": "Owner app QR code", "تطبيق المالك للأندرويد": "Owner app for Android", "امسح الرمز بكاميرا الهاتف لتحميل التطبيق": "Scan the code with your phone camera to download the app", "مشاركة": "Share", "نسخ الصورة": "Copy image", "حفظ الصورة": "Save image", "تم النسخ": "Copied", "تم الحفظ": "Saved", "إغلاق": "Close"});
+Object.assign(DASH_EN, {"⬇️ تثبيت برنامج ويندوز ٧ (٣٢ بت)": "⬇️ Windows 7 installer (32-bit)", "⬇️ نسخة محمولة لويندوز ٧ (٣٢ بت)": "⬇️ Windows 7 portable (32-bit)"});
+Object.assign(DASH_EN, {"المجموع الفرعي": "Subtotal", "رسوم التوصيل": "Delivery fee", "للواحد": "each", "خصم الكوبون": "Coupon discount", "عرض: كروت كلاسيكية": "View: classic cards", "عرض: كروت جديدة": "View: new cards", "عرض: جدول": "View: table", "ملاحظة:": "Note:", "اتصال": "Call", "إرسال للسائق": "Send to driver", "اختيار شكل عرض الطلبات": "Choose how orders are displayed", "الإجمالي": "Total"});
 
 var DASH_LANG = 'ar';
 try{ DASH_LANG = localStorage.getItem('dash_lang') === 'en' ? 'en' : 'ar'; }catch(e){}
