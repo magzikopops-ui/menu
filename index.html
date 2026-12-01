@@ -171,6 +171,24 @@ body{margin:0; font-family:var(--body); background:var(--ink); color:var(--ink);
 .brand-logo{ width:34px; height:34px; border-radius:9px; object-fit:cover; flex-shrink:0; box-shadow:0 3px 10px rgba(0,0,0,.3); }
 .auth-install-btn{ width:100%; margin-top:10px; background:transparent; color:var(--paper); border:1.5px solid rgba(255,255,255,.25); padding:10px; border-radius:8px; font-family:var(--body); font-weight:700; font-size:13px; cursor:pointer; opacity:.9; }
 .auth-install-btn:hover{ background:rgba(255,255,255,.08); opacity:1; }
+.auth-value{ width:min(380px,92vw); text-align:center; margin:-8px 0 18px; }
+.auth-value-title{ font-family:var(--display); color:var(--paper); font-size:21px; margin-bottom:10px; }
+.auth-value-feats{ display:flex; flex-wrap:wrap; justify-content:center; gap:6px; margin-bottom:12px; }
+.auth-value-feats span{ background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.14); color:var(--paper); border-radius:999px; padding:5px 11px; font-size:12px; font-weight:700; }
+.auth-demo-btn{ display:inline-block; background:transparent; color:var(--paper); border:1.5px solid var(--ember); border-radius:999px; padding:8px 20px; font-family:var(--body); font-weight:800; font-size:13px; text-decoration:none; }
+.auth-demo-btn:hover{ background:rgba(184,57,14,.18); }
+.auth-code-help{ display:block; margin-top:6px; color:var(--stone-light); }
+.auth-wa-btn{ display:flex; align-items:center; justify-content:center; gap:6px; margin-top:8px; background:#25D366; color:#fff !important; border-radius:8px; padding:10px; font-family:var(--body); font-weight:800; font-size:13.5px; text-decoration:none; }
+.auth-wa-btn:hover{ background:#1ebe57; }
+.auth-req{ margin-top:16px; padding-top:14px; border-top:1px dashed rgba(255,255,255,.2); }
+.auth-req.hidden{ display:none; }
+.auth-req-title{ color:var(--paper); font-weight:800; font-size:13.5px; margin-bottom:10px; }
+.auth-req input{ width:100%; box-sizing:border-box; padding:10px 12px; border-radius:8px; border:1px solid #454138; font-family:var(--body); font-size:13.5px; margin-bottom:8px; }
+.auth-req-row{ display:flex; gap:8px; margin-bottom:8px; }
+.auth-req-chip{ flex:1; background:transparent; color:var(--paper); border:1.5px solid rgba(255,255,255,.25); border-radius:8px; padding:9px; font-family:var(--body); font-weight:700; font-size:13px; cursor:pointer; }
+.auth-req-chip.on{ background:rgba(184,57,14,.25); border-color:var(--ember); }
+.auth-request-btn{ width:100%; background:var(--ember); color:#fff; border:none; padding:12px; border-radius:8px; font-family:var(--body); font-weight:800; font-size:14px; cursor:pointer; box-shadow:0 2px 0 var(--ember-dark); }
+.auth-request-btn:hover{ filter:brightness(1.08); }
 .auth-install-btn.hidden{ display:none; }
 .account-email-label{ font-size:12px; color:#d8d2c0; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.18); border-radius:6px; padding:3px 8px; direction:ltr; cursor:pointer; max-width:240px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; display:inline-block; vertical-align:middle; }
 .account-email-label.hidden{ display:none; }
@@ -2601,6 +2619,11 @@ html.dash-en .as-video, html.dash-en .dash-menu-dropdown .link-btn, html.dash-en
 <div id="authScreen" class="hidden">
   <button type="button" class="js-lang-btn lang-fab" data-no-tr title="Switch to English">🌐 EN</button>
   <div class="auth-brand"><img class="auth-brand-logo" src="favicon.png" alt="منيو m@g"> منيو m@g</div>
+  <div class="auth-value" id="authValue">
+    <div class="auth-value-title">منيو لمطعمك أو متجرك في دقائق</div>
+    <div class="auth-value-feats"><span>📱 منيو برمز QR وصور</span><span>🛒 طلبات أونلاين لحظية</span><span>📊 لوحة تحكم وتقارير</span></div>
+    <a class="auth-demo-btn" id="authDemoBtn" href="https://magzikopops-ui.github.io/menu/?r=al-refaey" target="_blank" rel="noopener">👀 جرّب نموذج جاهز</a>
+  </div>
   <div class="auth-box">
     <div class="auth-tabs">
       <div class="auth-tab active" id="tabLogin">تسجيل الدخول</div>
@@ -2622,9 +2645,18 @@ html.dash-en .as-video, html.dash-en .dash-menu-dropdown .link-btn, html.dash-en
       <label>رمز التسجيل الخاص</label>
       <input type="password" id="signupCodeInput" placeholder="يمكنك الحصول عليه من فريقنا">
       <small>ألا تملك رمزًا؟ <a href="https://wa.me/201154361888" target="_blank" rel="noopener" style="color:#8fd19e; font-weight:700;">تواصل معنا عبر واتساب</a></small>
+      <small class="auth-code-help">تحصل على الرمز من فريقنا خلال دقائق.</small>
+      <a class="auth-wa-btn" href="https://wa.me/201154361888" target="_blank" rel="noopener">💬 تواصل معنا عبر واتساب</a>
     </div>
     <button class="auth-btn" id="authSubmitBtn">دخول</button>
     <div class="auth-err" id="authErr"></div>
+    <div class="auth-req hidden" id="authRequestBox">
+      <div class="auth-req-title">لا تملك رمز التسجيل؟ اطلب البرنامج</div>
+      <input type="text" id="reqName" placeholder="اسم المتجر (اختياري)" autocomplete="off">
+      <div class="auth-req-row"><button type="button" class="auth-req-chip" data-t="مطعم">🍽️ مطعم</button><button type="button" class="auth-req-chip" data-t="متجر">🛍️ متجر</button></div>
+      <input type="text" id="reqCity" placeholder="المدينة (اختياري)" autocomplete="off">
+      <button type="button" class="auth-request-btn" id="authRequestBtn">📲 اطلب البرنامج عبر واتساب</button>
+    </div>
     <button type="button" class="auth-install-btn" id="installAuthBtn">💻 تثبيت لوحة التحكم كتطبيق</button>
   </div>
   <div class="auth-showcase">
@@ -4078,6 +4110,33 @@ document.getElementById('tabSignup').addEventListener('click', ()=>{
   document.getElementById('cashierLoginToggleField').classList.add('hidden');
   if(isCashierLoginMode) document.getElementById('cashierLoginToggle').click();
 });
+
+/* طلب البرنامج من شاشة التسجيل: يفتح واتساب برسالة جاهزة (بلا حفظ أي بيانات) ويظهر في تبويب "حساب جديد" فقط */
+(function(){
+  var box = document.getElementById('authRequestBox'), btn = document.getElementById('authRequestBtn');
+  if(!box || !btn) return;
+  var sync = function(){ box.classList.toggle('hidden', !document.getElementById('tabSignup').classList.contains('active')); };
+  ['tabLogin','tabSignup'].forEach(function(id){ document.getElementById(id).addEventListener('click', function(){ setTimeout(sync, 0); }); });
+  sync();
+  var type = '';
+  box.querySelectorAll('.auth-req-chip').forEach(function(c){
+    c.addEventListener('click', function(){
+      var on = c.classList.contains('on');
+      box.querySelectorAll('.auth-req-chip').forEach(function(x){ x.classList.remove('on'); });
+      type = on ? '' : c.getAttribute('data-t'); if(!on) c.classList.add('on');
+    });
+  });
+  ['reqName','reqCity'].forEach(function(id){ document.getElementById(id).addEventListener('keydown', function(e){ e.stopPropagation(); }); });
+  btn.addEventListener('click', function(){
+    var en = (typeof DASH_LANG !== 'undefined' && DASH_LANG === 'en' && typeof dashLangActive === 'function' && dashLangActive());
+    var name = document.getElementById('reqName').value.trim(), city = document.getElementById('reqCity').value.trim();
+    var t = type ? (en ? (type === 'مطعم' ? 'Restaurant' : 'Store') : type) : '';
+    var lines = en
+      ? ['Hello, I would like to request the m@g Menu program.', name ? 'Business name: ' + name : '', t ? 'Type: ' + t : '', city ? 'City: ' + city : '']
+      : ['السلام عليكم، أرغب في طلب برنامج منيو m@g.', name ? 'اسم المتجر: ' + name : '', t ? 'النوع: ' + t : '', city ? 'المدينة: ' + city : ''];
+    window.open('https://wa.me/201154361888?text=' + encodeURIComponent(lines.filter(Boolean).join('\n')), '_blank', 'noopener');
+  });
+})();
 
 document.getElementById('cashierLoginToggle').addEventListener('click', ()=>{
   isCashierLoginMode = !isCashierLoginMode;
@@ -22199,6 +22258,7 @@ function dashTrRevert(){
   });
   _dashTr.busy = false;
 }
+Object.assign(DASH_EN, {"منيو لمطعمك أو متجرك في دقائق":"A menu for your restaurant or store in minutes","📱 منيو برمز QR وصور":"📱 Menu with QR code and photos","🛒 طلبات أونلاين لحظية":"🛒 Instant online orders","📊 لوحة تحكم وتقارير":"📊 Dashboard and reports","👀 جرّب نموذج جاهز":"👀 Try a live demo","لا تملك رمز التسجيل؟ اطلب البرنامج":"No sign-up code? Request the program","اسم المتجر (اختياري)":"Business name (optional)","المدينة (اختياري)":"City (optional)","🍽️ مطعم":"🍽️ Restaurant","🛍️ متجر":"🛍️ Store","📲 اطلب البرنامج عبر واتساب":"📲 Request the program on WhatsApp","تحصل على الرمز من فريقنا خلال دقائق.":"You get the code from our team within minutes.","💬 تواصل معنا عبر واتساب":"💬 Contact us on WhatsApp"});
 var DASH_LANG_SCREENS = ['dashboardScreen','authScreen','onboardScreen','cashierScreen'];
 function dashLangActive(){
   return DASH_LANG_SCREENS.some(id=>{ const d = document.getElementById(id); return !!d && !d.classList.contains('hidden'); });
