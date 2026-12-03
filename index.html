@@ -3761,7 +3761,7 @@ function toast(msg){
 var GUIDE_VIDEO_IDS = { ar:'iSQvcFPuE1M', en:'DGyDW51fqUk' }; // حط هنا ID فيديو الشرح الإنجليزي لما يجهز (لو فاضي بيستخدم الفيديو العربي)
 var GUIDE_VIDEO_ID = GUIDE_VIDEO_IDS.ar;
 var GUIDE_VIDEO_SHORT_IDS = { ar:'cCWR1F4_73w', en:'' }; // فيديو الشرح العمودي (شورت) للموبايل: حط الـ ID هنا لما يترفع، وفاضي = الفيديو الأفقي زي ما هو
-var GUIDE_VIDEO_SHORT_LISTS = { ar:['cCWR1F4_73w','dV5hifsJ3Nw'], en:[] }; // شورتات الموبايل: الجديدة تتضاف بجانب القديمة ويتبدل بينهم عند كل فتح (لا يُحذف القديم)
+var GUIDE_VIDEO_SHORT_LISTS = { ar:['cCWR1F4_73w','dV5hifsJ3Nw'], en:['XVrckiBsw-M'] }; // شورتات الموبايل: الجديدة تتضاف بجانب القديمة ويتبدل بينهم عند كل فتح (لا يُحذف القديم)
 function guideShortIdFor(en){ var m = window.matchMedia && window.matchMedia('(max-width:700px)').matches; if(!m) return ''; var list = (en ? GUIDE_VIDEO_SHORT_LISTS.en : GUIDE_VIDEO_SHORT_LISTS.ar) || []; if(!list.length){ var single = en ? GUIDE_VIDEO_SHORT_IDS.en : GUIDE_VIDEO_SHORT_IDS.ar; return single || ''; } var n = 0; try{ n = (parseInt(localStorage.getItem('guideShortAlt')||'0',10)||0); localStorage.setItem('guideShortAlt', String(n+1)); }catch(e){ n = (window._guideShortAlt = (window._guideShortAlt||0)+1); } return list[n % list.length]; }
 function guideVideoIdFor(en){ return (en && GUIDE_VIDEO_IDS.en) ? GUIDE_VIDEO_IDS.en : GUIDE_VIDEO_IDS.ar; }
 function openGuideVideo(en){
