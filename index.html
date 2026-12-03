@@ -3761,7 +3761,8 @@ function toast(msg){
 var GUIDE_VIDEO_IDS = { ar:'iSQvcFPuE1M', en:'DGyDW51fqUk' }; // حط هنا ID فيديو الشرح الإنجليزي لما يجهز (لو فاضي بيستخدم الفيديو العربي)
 var GUIDE_VIDEO_ID = GUIDE_VIDEO_IDS.ar;
 var GUIDE_VIDEO_SHORT_IDS = { ar:'cCWR1F4_73w', en:'' }; // فيديو الشرح العمودي (شورت) للموبايل: حط الـ ID هنا لما يترفع، وفاضي = الفيديو الأفقي زي ما هو
-function guideShortIdFor(en){ var m = window.matchMedia && window.matchMedia('(max-width:700px)').matches; var id = en ? GUIDE_VIDEO_SHORT_IDS.en : GUIDE_VIDEO_SHORT_IDS.ar; return m ? id : ''; }
+var GUIDE_VIDEO_SHORT_LISTS = { ar:['cCWR1F4_73w','dV5hifsJ3Nw'], en:[] }; // شورتات الموبايل: الجديدة تتضاف بجانب القديمة ويتبدل بينهم عند كل فتح (لا يُحذف القديم)
+function guideShortIdFor(en){ var m = window.matchMedia && window.matchMedia('(max-width:700px)').matches; if(!m) return ''; var list = (en ? GUIDE_VIDEO_SHORT_LISTS.en : GUIDE_VIDEO_SHORT_LISTS.ar) || []; if(!list.length){ var single = en ? GUIDE_VIDEO_SHORT_IDS.en : GUIDE_VIDEO_SHORT_IDS.ar; return single || ''; } var n = 0; try{ n = (parseInt(localStorage.getItem('guideShortAlt')||'0',10)||0); localStorage.setItem('guideShortAlt', String(n+1)); }catch(e){ n = (window._guideShortAlt = (window._guideShortAlt||0)+1); } return list[n % list.length]; }
 function guideVideoIdFor(en){ return (en && GUIDE_VIDEO_IDS.en) ? GUIDE_VIDEO_IDS.en : GUIDE_VIDEO_IDS.ar; }
 function openGuideVideo(en){
   if(document.getElementById('guideVideoOverlay')) return;
@@ -3777,7 +3778,7 @@ function openGuideVideo(en){
         <iframe src="https://www.youtube-nocookie.com/embed/${GUIDE_VIDEO_ID}?autoplay=1&rel=0&modestbranding=1" title="${en ? 'Walkthrough video' : 'فيديو الشرح'}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
       </div>
       <div class="guide-video-bar">
-        <a href="https://youtu.be/${GUIDE_VIDEO_ID}" target="_blank" rel="noopener">${en ? 'Open on YouTube' : 'افتح على يوتيوب'}</a>
+        <a href="https://youtu.be/${GUIDE_VIDEO_ID}" target="_blank" rel="noopener">${en ? 'Watch in a new tab' : 'المشاهدة في نافذة جديدة'}</a>
         <button class="btn-cancel" id="guideVideoCloseBtn" type="button">${en ? 'Close' : 'إغلاق'}</button>
       </div>
     </div>`;
@@ -19069,7 +19070,7 @@ async function loadPublic(slug){
             + '<div style="position:relative;width:100%;aspect-ratio:9/16;background:#000;border-radius:10px;overflow:hidden;">'
             + '<iframe src="https://www.youtube-nocookie.com/embed/gMJdOJSBkMg?autoplay=1&rel=0&modestbranding=1" title="" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" style="position:absolute;inset:0;width:100%;height:100%;border:0;"></iframe></div>'
             + '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;">'
-            + '<a href="https://youtube.com/shorts/gMJdOJSBkMg" target="_blank" rel="noopener" style="font-size:12px;">' + (en ? 'Open on YouTube' : 'افتح على يوتيوب') + '</a>'
+            + '<a href="https://youtube.com/shorts/gMJdOJSBkMg" target="_blank" rel="noopener" style="font-size:12px;">' + (en ? 'Watch in a new tab' : 'المشاهدة في نافذة جديدة') + '</a>'
             + '<button class="btn-cancel" id="promoVideoCloseBtn" type="button">' + (en ? 'Close' : 'إغلاق') + '</button></div></div>';
           document.body.appendChild(ov);
           ov.querySelector('#promoVideoCloseBtn').addEventListener('click', function(){ ov.remove(); });
@@ -19105,7 +19106,7 @@ async function loadPublic(slug){
             + '<div style="position:relative;width:100%;aspect-ratio:' + (mob ? '9/16' : '16/9') + ';background:#000;border-radius:10px;overflow:hidden;">'
             + '<iframe src="https://www.youtube-nocookie.com/embed/' + vid + '?autoplay=1&rel=0&modestbranding=1" title="" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" style="position:absolute;inset:0;width:100%;height:100%;border:0;"></iframe></div>'
             + '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;">'
-            + '<a href="' + (mob ? 'https://youtube.com/shorts/' : 'https://youtu.be/') + vid + '" target="_blank" rel="noopener" style="font-size:12px;">' + (en ? 'Open on YouTube' : 'افتح على يوتيوب') + '</a>'
+            + '<a href="' + (mob ? 'https://youtube.com/shorts/' : 'https://youtu.be/') + vid + '" target="_blank" rel="noopener" style="font-size:12px;">' + (en ? 'Watch in a new tab' : 'المشاهدة في نافذة جديدة') + '</a>'
             + '<button class="btn-cancel" id="orderGuideCloseBtn" type="button">' + (en ? 'Close' : 'إغلاق') + '</button></div></div>';
           document.body.appendChild(ov);
           ov.querySelector('#orderGuideCloseBtn').addEventListener('click', function(){ ov.remove(); });
@@ -19144,7 +19145,7 @@ async function loadPublic(slug){
               + '<div style="position:relative;width:100%;aspect-ratio:9/16;background:#000;border-radius:10px;overflow:hidden;">'
               + '<iframe src="https://www.youtube-nocookie.com/embed/' + vid + '?autoplay=1&rel=0&modestbranding=1" title="" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" style="position:absolute;inset:0;width:100%;height:100%;border:0;"></iframe></div>'
               + '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;">'
-              + '<a href="https://youtube.com/shorts/' + vid + '" target="_blank" rel="noopener" style="font-size:12px;">' + (en ? 'Open on YouTube' : 'افتح على يوتيوب') + '</a>'
+              + '<a href="https://youtube.com/shorts/' + vid + '" target="_blank" rel="noopener" style="font-size:12px;">' + (en ? 'Watch in a new tab' : 'المشاهدة في نافذة جديدة') + '</a>'
               + '<button class="btn-cancel" id="introVideoBackBtn" type="button">' + (en ? 'Back' : 'رجوع') + '</button>'
               + '<button class="btn-cancel" id="introVideoCloseBtn" type="button">' + (en ? 'Close' : 'إغلاق') + '</button></div></div>';
             ov.querySelector('#introVideoCloseBtn').addEventListener('click', function(){ ov.remove(); });
@@ -21533,7 +21534,7 @@ var DASH_EN = {
   'الفئات':'Categories', 'إضافة فئة جديدة':'Add new category', 'نظام نقاط البيع':'Point-of-sale system', 'جرّب نظام POS من نفس الفريق':'Try the POS system from the same team',
   // البانر + قائمة الإعداد
   'أول مرة هنا؟':'First time here?', 'شاهد فيديو الشرح عشان تعرف تستخدم لوحة التحكم وتجهّز منيو متجرك بسرعة':'Watch the walkthrough video to learn the dashboard and set up your menu fast',
-  'شاهد الشرح':'Watch the tutorial', 'شاهد فيديو الشرح':'Watch the walkthrough video', 'فيديو الشرح':'Walkthrough video', 'افتح على يوتيوب':'Open on YouTube', 'إغلاق':'Close', 'إخفاء':'Hide', 'تخطي':'Skip',
+  'شاهد الشرح':'Watch the tutorial', 'شاهد فيديو الشرح':'Watch the walkthrough video', 'فيديو الشرح':'Walkthrough video', 'افتح على يوتيوب':'Open on YouTube', 'المشاهدة في نافذة جديدة':'Watch in a new tab', 'إغلاق':'Close', 'إخفاء':'Hide', 'تخطي':'Skip',
   'جهّز متجرك للإطلاق':'Get your store ready to launch', 'قائمة الإعداد':'Setup checklist', 'تم إخفاء قائمة الإعداد':'Setup checklist hidden',
   'شاهد فيديو شرح الاستخدام':'Watch the how-to video', 'شاهد الفيديو':'Watch video', 'أضف شعار متجرك':'Add your store logo', 'افتح الإعدادات':'Open settings',
   'أضف أول فئة':'Add your first category', 'إضافة فئة':'Add category', 'إضافة':'Add', 'أضف صورة':'Add image',
